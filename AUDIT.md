@@ -77,9 +77,12 @@ These need a content or product decision, or the change is riskier than the smel
 4. **Two navigation lists.** `SiteFooter` hardcodes 5 of the 9 `site.nav` entries again. Adding a
    page means editing both.
 5. **Install commands appear twice** — `/` and `/install`, differing by one `npm audit` line.
-6. **Docs prose repeats content-layer facts.** `docs.ts` states "contract v28, 144 methods" in
-   sentences. Correct today and dated in prose, but it will drift. Rendering those numbers from
-   `site.contract` inside the markdown would mean templating the docs.
+6. **Docs prose repeats content-layer facts.** `docs.ts` states "contract v34, 155 methods" in
+   sentences. Correct today and dated in prose, but it will drift — and on 2026-11-24 it did:
+   every one of those sentences still described v28 / 144 from the previous snapshot and had to be
+   corrected by hand across thirteen files. Rendering the numbers from `site.contract` inside the
+   markdown would mean templating the docs; until then, this item is a standing warning rather than
+   a closed one.
 7. **Template residue.** `src/db/index.ts` caches its pool on
    `globalThis.__arenaNextJsPostgresqlPool`, a name from the starter template.
 
@@ -94,8 +97,9 @@ These need a content or product decision, or the change is riskier than the smel
   no duplicate changelog `version+date` pairs; no entry with an empty `changes` array.
 - **Features.** 31 features, 6 groups, no duplicate titles, no unknown group, no empty group.
 - **Numbers agree.** `routeCount` = `drift.sourceRoutes` = `site.routesCount` = 15; the four-way
-  method split sums to `site.contract.methods` = 144; `unverified` reports 1 of 100 cells, matching
-  `heroMetrics`.
+  method split sums to `site.contract.methods` = 155; `unverified` reports 4 of 58 cells, matching
+  `heroMetrics`. (At the time of this audit the split summed to 144 and the smoke count was 1 of
+  100; both moved with the 2026-11-24 extension snapshot.)
 - **Imports and exports.** No unused import and no unused export beyond what Next resolves by
   convention (`GET`, `POST`, `generateMetadata`, `generateStaticParams`, `viewport`,
   `contentType`).

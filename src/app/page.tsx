@@ -79,17 +79,17 @@ export default async function HomePage() {
             <div>
               <p className="label text-paper/55">Extension · Chrome Web Store</p>
               <h2 className="mt-3 font-serif text-3xl leading-tight font-light tracking-[-0.03em] sm:text-4xl">
-                The store build is still the betanet build.
+                The store build finally caught up with the source.
               </h2>
               <p className="mt-3 max-w-xl text-paper/75">
                 {site.listing.blurb} Version {site.listing.version}, updated {formatDay(site.listing.updated)}. Use this
                 link unless you are loading <span className="mono text-paper">dist/</span> from source.
               </p>
               <p className="mt-3 max-w-xl text-sm text-paper/60">
-                Published {formatDay(storeStatus.publishedOn)} and untouched since: contract {drift.storeContract},{" "}
-                {drift.storeMethods} methods, {drift.storeRoutes} routes, {drift.storePackages}. The listing still shows
-                the October description and {site.listing.users}. It has not had a human in a browser either —{" "}
-                {unverified.checked} of {unverified.cells} manual smoke cells is ticked.
+                Published {formatDay(storeStatus.publishedOn)}: contract {drift.storeContract},{" "}
+                {drift.storeMethods} methods, {drift.storeRoutes} routes, {drift.storePackages}. Main is one appended
+                method past it. The listing shows {site.listing.users}. Neither has had much of a human in a browser —{" "}
+                {unverified.checked} of {unverified.cells} manual smoke cells are ticked.
               </p>
               <p className="mono mt-4 text-xs break-all text-paper/55">{chromeStoreUrl}</p>
             </div>
@@ -144,9 +144,9 @@ export default async function HomePage() {
         <section className="mt-10 rounded-2xl border border-rule bg-paper-2/40 p-6">
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
-              <p className="label text-warm">Source only · absent from the store package</p>
+              <p className="label text-warm">Changed since the last snapshot · what moved, and for whom</p>
               <h2 className="mt-2 font-serif text-3xl leading-tight font-light tracking-[-0.03em]">
-                What 1.4.1 has never contained.
+                What moved, and what it costs you.
               </h2>
             </div>
             <Link className="label text-accent-dark" href="/docs/name-service">

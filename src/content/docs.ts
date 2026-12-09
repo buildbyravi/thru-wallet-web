@@ -23,10 +23,10 @@ The packaged extension is listed on the Chrome Web Store:
 
 - Listing: [Thru Wallet](https://chromewebstore.google.com/detail/thru-wallet/ocahgpmgfeapjnceaknkikanjikhjgok)
 - Extension id: \`ocahgpmgfeapjnceaknkikanjikhjgok\`
-- Listing version: **1.4.1**, updated 2026-10-04, 272 KiB, five permissions, five screenshots, three users — re-read on the live page on 2026-10-27 and unchanged
-- Store package contract: **v15**, 83 methods, @thru 0.4.1, 14 routes
-- Source, main at \`1b9d096\` (2026-10-27): package **still 1.4.1**, contract **v28**, 144 methods, @thru 0.4.2, 15 routes
-- Not verified: one cell of 100 in \`docs/MANUAL_SMOKE_CHECKLIST.md\` is ticked
+- Listing version: **1.6.0**, updated 2026-11-19, 476 KiB, five permissions, five screenshots, five users — re-read on the live page on 2026-11-24
+- Store package contract: **v33**, 154 methods, @thru 0.5.2, 15 routes
+- Source, main at \`e454a0b\` (2026-11-24): package **1.6.0**, contract **v34**, 155 methods, @thru 0.5.2, 15 routes
+- Not verified: four cells of 58 in \`docs/MANUAL_SMOKE_CHECKLIST.md\` are ticked
 - Source: [buildbyravi/thru-wallet-ext](https://github.com/buildbyravi/thru-wallet-ext)
 - This site: [buildbyravi/thru-wallet-web](https://github.com/buildbyravi/thru-wallet-web)
 
@@ -48,21 +48,21 @@ Thru's own wallet architecture is an embedded, iframe-hosted wallet. There is no
 
 The 43-method DeFi surface exists in the contract and is unreachable: every \`DEFI_*\` flag is false. There is no swap tile, no launchpad, and no prediction market. A swap screen did ship on 2026-10-26 and was withdrawn the same day.
 
-## Three artifacts, one version string
+## Three artifacts, and the gap that closed
 
 | | Chrome Web Store | Source \`main\` | Status document |
 | --- | --- | --- | --- |
-| Version | **1.4.1**, 2026-10-04 | **1.4.1**, commit \`1b9d096\`, 2026-10-27 | baseline 2026-10-03 |
-| Contract | v15, 83 methods | **v28, 144 methods** | claims v18, 124 methods |
-| Routes | 14 | **15 — /name added** | says 14 |
-| Packages | @thru 0.4.1 | @thru 0.4.2 | says 0.4.1 |
-| Verification | never opened in a recorded browser run | 36 local suites, 1 of 100 smoke cells | older than both |
+| Version | **1.6.0**, 2026-11-19 | **1.6.0**, commit \`e454a0b\`, 2026-11-24 | v1.6.0, baseline 2026-11-22 |
+| Contract | v33, 154 methods | **v34, 155 methods** | says v34, 155 methods |
+| Routes | 15 | **15** | says 15 |
+| Packages | @thru 0.5.2 | @thru 0.5.2 | says 0.5.2 |
+| Verification | never opened in a recorded browser run | 41 suites + 9 guards, 4 of 58 smoke cells | describes both |
 
-The first two columns agree on exactly one thing: the package version. They have been 13 contract versions apart since contract v16 merged on 2026-10-04, hours after the 1.4.1 package was cut, and nobody bumped the number afterwards. A build from \`main\` and an install from the store both call themselves 1.4.1 while speaking v28 and v15.
+Six weeks of this site said the opposite of that table. The store held 1.4.1 / contract v15 / 83 methods from 2026-10-04 while main ran to v28, and the package number never moved. On 2026-11-18 and 2026-11-19 the project cut v1.5.0 and then v1.6.0, and the store took both. The gap is now one appended method — \`wallet.changePassword\` — five days wide.
 
-That is not a documentation bug. It is a release gap, and this site reports it as one.
+That is worth stating precisely, because a site that reports drift has to report its absence with the same care. The three clocks agree on the route count, the package pins, the flag state, and the entire DeFi surface. They disagree on exactly one method.
 
-Say which artifact you mean. "Thru Wallet registers .thru names" is true of the source and false of the package Chrome installs. "Thru Wallet is verified on betanet" is true of neither.
+What has not closed is the last row. "Thru Wallet is verified on betanet" is still true of neither artifact, and the smoke checklist that would settle it is 4 ticks out of 58.
 `,
   },
   {
@@ -76,13 +76,13 @@ Two paths, and they no longer produce the same wallet.
 ## Chrome Web Store
 
 1. Open the listing: [Thru Wallet on the Chrome Web Store](https://chromewebstore.google.com/detail/thru-wallet/ocahgpmgfeapjnceaknkikanjikhjgok).
-2. Confirm the extension id \`ocahgpmgfeapjnceaknkikanjikhjgok\`, the developer website \`thruwallet.vercel.app\`, and version **1.4.1**.
+2. Confirm the extension id \`ocahgpmgfeapjnceaknkikanjikhjgok\`, the developer website \`thruwallet.vercel.app\`, and version **1.6.0**.
 3. Add it to Chrome. Pin it. The first run offers to create or import a wallet.
 4. Read the [privacy policy](/privacy). The developer discloses that the item does not collect or use your data.
 
 The listing is community software. It is not an Unto Labs product and it has not been audited.
 
-> The packaged 1.4.1 build targets betanet and speaks **contract v15**. It has no Domain screen, no token discovery, and no 0.4.2 packages. Everything this site documents as source-only is genuinely absent from it.
+> The packaged 1.6.0 build targets betanet and speaks **contract v33**. It has the Domain screen, token discovery and the 0.5.2 packages. The only thing it lacks is v34's single appended method, \`wallet.changePassword\`.
 
 ## Load unpacked
 
@@ -104,7 +104,7 @@ Then:
 4. Select the \`dist/\` folder, not the repository root.
 5. Pin the extension.
 
-\`npm test\` is deterministic and local: 36 suites, 2,082 checks on 2026-10-27. It does not close the browser smoke checklist, and it does not make a chain fact measured.
+\`npm test\` is deterministic and local: 41 suites plus 9 architectural guard scripts on 2026-11-24. It does not close the browser smoke checklist, and it does not make a chain fact measured.
 
 ## After it is installed
 
@@ -118,14 +118,14 @@ Then:
 
 | | Store | Unpacked \`main\` |
 | --- | --- | --- |
-| Contract | v15, 83 methods | v28, 144 methods |
+| Contract | v33, 154 methods | v34, 155 methods |
 | Routes | 14 | 15, including /name |
-| Packages | @thru 0.4.1 | @thru 0.4.2 |
+| Packages | @thru 0.5.2 | @thru 0.5.2 |
 | Domain screen | absent | present |
-| Version string | 1.4.1 | **also 1.4.1** |
+| Version string | 1.6.0 | **also 1.6.0** |
 | Updates | Chrome updates the package | You rebuild dist/ |
 
-If those disagree, the source tree wins for source claims — including over \`docs/STATUS_AND_ROADMAP.md\`, which still describes contract v18. The listing wins for what Chrome will actually install today.
+If those disagree, the source tree wins for source claims — including over \`docs/STATUS_AND_ROADMAP.md\`, which now describes the same v34 but has been stale before. The listing wins for what Chrome will actually install today.
 `,
   },
   {
@@ -138,7 +138,7 @@ Status words on this site are narrow.
 
 - **STABLE** means the route and the background path exist, and the project treats them as the product.
 - **ALPHA** means the code is real, but a browser check or a live-chain measurement is still open.
-- **NEW** means it is in the source tree and **not** in the 1.4.1 package the store serves. You can build it; you cannot install it.
+- **NEW** means it is in the source tree and **not** in the 1.6.0 package the store serves. You can build it; you cannot install it.
 - **PLANNED** means it is not a thing you can do in the extension today.
 
 ## Wallet core
@@ -151,7 +151,7 @@ Auto-lock defaults to 15 minutes, is configurable from 0 to 240, and is password
 
 Balances show THRU at human scale. Account creation exists where the network supports it, and a faucet claim where that network declares a faucet.
 
-Native send goes through review, and contract v15 catches a repeat transfer to the same recipient inside 30 seconds before it is signed. History is one flat stream: block time when known, otherwise \`Block <slot>\`, refreshed every 30 seconds. Optional desktop notifications announce confirm or fail.
+Native send goes through the v29 review pipeline and a single-use consent token, and the older contract v15 duplicate-transfer guard for the same recipient inside 30 seconds still applies. History is one flat stream: block time when known, otherwise \`Block <slot>\`, refreshed every 30 seconds. Optional desktop notifications announce confirm or fail.
 
 The popup is 400px. The side panel is an explicit opt-in and does not steal the toolbar click.
 
@@ -178,14 +178,14 @@ Launchpad, DEX, prediction, and any DeFi screen. The backend namespace exists �
     description: "What the Domain screen does, which facts are on-chain, and which parts are still unverified.",
     tag: "reference",
     markdown: `
-The Domain screen registers **.thru** names and links one you already own. It is source-only: the 1.4.1 package in the store has no such route.
+The Domain screen registers **.thru** names and links one you already own. It is in the 1.6.0 package the store serves, not just in the source tree.
 
 ## What the screen does
 
 - One search field. Typing triggers a debounced availability check in the background; the field never blocks on the chain.
 - The suffix comes from the chain. \`.thru\` is offered when a registrar exists; \`.id\` is resolution data.
 - Registration is a paid lease of 1 to 10 years. The quote is \`fee per year × years\`, read from the on-chain registrar config each time — never a constant in the UI.
-- Review, then sign. Contract v28 carries the reviewed network, account, price and expiry into the signing request, and account switching is locked while a registration is pending.
+- Review, then sign. Contract v28 carries the reviewed network, account, price and expiry into the signing request, and v32's consent token has to exist before the signing handler runs. Account switching is locked while a registration is pending.
 - After a confirmed registration the wallet offers to link the name as your primary. Linking verifies ownership and signs nothing.
 
 ## Two .thru providers
@@ -247,7 +247,7 @@ The UI does not call \`chrome.runtime.sendMessage\` except through the bridge. B
 
 ## API router
 
-The manifest is the allowlist: 144 methods at v28 — 72 callable while locked, 51 unlocked-only, 12 password-gated, 9 signing-gated. \`tx.registerAccount\` remains the narrow unlocked-only registration exception and \`name.register\` is signing-gated since v23 because it broadcasts an irreversible write.
+The manifest is the allowlist: 155 methods at v34 — 72 callable while locked, 61 unlocked-only, 12 password-gated, 10 signing-gated. \`tx.registerAccount\` remains the narrow unlocked-only registration exception and \`name.register\` is signing-gated since v23 because it broadcasts an irreversible write. The store package carries the same split one method narrower: 154 at v33.
 
 ## Services and cached reads
 
@@ -263,7 +263,7 @@ DeFi lives in \`src/background/features/dex\` and \`src/background/services/defi
 
 ## Sacred files
 
-Do not casually edit \`src/lib/vault.js\`, \`src/lib/thru-client.js\`, or \`src/lib/networks.js\`. Derivation has golden tests. Program addresses come from the managed-genesis registry in \`@thru/programs 0.4.2\` rather than reverse-engineered marker bytes, and the SDK's account-table sort is proven by a sentinel test rather than assumed.
+Do not casually edit \`src/lib/vault.js\`, \`src/lib/thru-client.js\`, or \`src/lib/networks.js\`. Derivation has golden tests. Program addresses come from the managed-genesis registry in \`@thru/programs 0.5.2\` rather than reverse-engineered marker bytes, and the SDK's account-table sort is proven by a sentinel test rather than assumed.
 
 ## Website
 
@@ -288,7 +288,7 @@ Encrypted vault bytes may persist. Decrypted vault data belongs only in the sess
 
 Signing requires an unlocked wallet. Password re-authentication for ordinary signing is **off by default**. Turning that preference on goes through a password-gated settings path. Generic \`settings.set\` rejects security-sensitive keys.
 
-Nine methods are signing-gated at v28. Contract v28 binds the reviewed network, account, price and expiry to a name signing request and locks account switching while it is pending, so a reviewed quote cannot be swapped underneath a signature.
+Ten methods are signing-gated at v34: the four name writes (register, purchase, renewLease, claimExpired), name.setRecord since v31, tx.sendChecked, token.transferChecked, tx.autoCreateAccount, token.deploy, and intent.submit. Contract v28 binds the reviewed network, account, price and expiry to a name signing request and locks account switching while it is pending, so a reviewed quote cannot be swapped underneath a signature.
 
 Do not extend the v12 registration exception to send, token transfer, export, or contacts.
 
@@ -306,7 +306,7 @@ Every \`DEFI_*\` flag is a source constant. No message, URL, or stored value can
 
 ## Permissions and CSP
 
-The 1.4.1 package and main both request five permissions: \`storage\`, \`alarms\`, \`sidePanel\`, \`clipboardRead\`, and \`notifications\`. The notification body says only that a transfer confirmed or failed — no amount, address, or signature. The CSP remains \`default-src 'none'\` with \`script-src 'self'\` and a single \`connect-src\` origin, the betanet RPC.
+The 1.6.0 package and main both request five permissions: \`storage\`, \`alarms\`, \`sidePanel\`, \`clipboardRead\`, and \`notifications\`. The notification body says only that a transfer confirmed or failed — no amount, address, or signature. The CSP remains \`default-src 'none'\` with \`script-src 'self'\` and a single \`connect-src\` origin, the betanet RPC.
 
 ## What tests do not prove
 
@@ -323,9 +323,9 @@ Remaining work is independent. Custom networks and a dApp provider stay blocked 
 
 ## Open
 
-1. **Publish the source.** Main is 13 contract versions past the store package and still calls itself 1.4.1. Bump the package and the tag in the same change that cuts the release, then submit. Two artifacts sharing one version string is the defect this site exists to make visible.
-2. **Verify what shipped, then verify main.** One of 100 smoke cells is ticked and it belongs to a partial popup send on 2026-10-04. Install the published package, run the runbook, then repeat against a main build — whose Domain screen has never been opened in Chrome.
-3. **Drive the domain flow by hand.** A backend registration is on chain as of 2026-10-27. Search, quote, review sheet, password prompt, confirmation, primary link, and a mid-flow account switch attempt are all unverified.
+1. **Publish the last method.** This closed on 2026-11-19: v1.6.0 is tagged, published, and served by the store at contract v33. What remains is v34's single appended method, \`wallet.changePassword\`. Cut v1.6.1 or v1.7.0 with it rather than letting main drift again — the six weeks of 1.4.1 is the reason this item stays at the top until it is empty.
+2. **Verify what shipped.** Four of 58 smoke cells are ticked: both \`/faucet\` contexts from a real Chrome run on 2026-11-18, one partial popup send from 2026-10-04, and one keyboard/focus note. Install the published 1.6.0 package and run the runbook against it. The Domain screen, the review cards, token import and notification delivery have no recorded browser pass at all.
+3. **Drive the domain flow by hand.** The custom registrar has minted on chain twice — through the background API router on 2026-10-27, and as \`probe4pwpy.thru\` during the v1.6.0 release on 2026-11-19. Both prove the program and the backend. Neither proves the screen: search, quote, review sheet, password prompt, confirmation, primary link, and a mid-flow account switch attempt are all unticked.
 4. **Measure what a transaction costs.** The token-program fee is unknown, no response reports a charged fee, and the registrar's 1,000-base-unit quote is not a network cost. Capture native, token and registration fees.
 5. **Confirm betanet block time and the explorer route.** Six-second blocks are documented, not re-measured, and the \`?network=betanet\` links are still a manual check.
 
@@ -339,7 +339,7 @@ The DeFi surface waits on an owner decision, not on code. The backend is written
 
 ## Already done
 
-The v16 retirement of the unbound send paths; the 43-method gated DeFi surface; name reads, primary names, and the paid-lease registrar; free and paid .thru registration with reviewed signing facts; token discovery and storage-only cached balances; @thru 0.4.2; and 36 local suites green on 2026-10-27. Done does not mean released, and released does not mean verified.
+The v16 retirement of the unbound send paths; the 43-method gated DeFi surface; name reads, primary names, and the paid-lease registrar; free and paid .thru registration with reviewed signing facts; token discovery and storage-only cached balances; @thru 0.4.2; the v29–v32 review pipeline and consent token; the v33 verified token import; and the v1.5.0 / v1.6.0 releases that put all of it in the store. Done does not mean released, and released does not mean verified.
 `,
   },
   {
@@ -350,15 +350,15 @@ The v16 retirement of the unbound send paths; the 43-method gated DeFi surface; 
     markdown: `
 This site keeps several clocks and refuses to merge them.
 
-- **Listing version**, such as Chrome Web Store 1.4.1 on 2026-10-04. What Chrome installs.
-- **Package version**, also 1.4.1 — and unchanged on main since 2026-10-03, which is why the release gap is invisible from the outside.
-- **Contract version**, such as v15 in the published build, **v28 on main**, or a status document that still says v18. Three live numbers; say which.
+- **Listing version**, such as Chrome Web Store 1.6.0 on 2026-11-19. What Chrome installs.
+- **Package version**, also 1.6.0 — the tag and the listing now agree, which they did not for the six weeks between 2026-10-04 and 2026-11-19.
+- **Contract version**, such as v33 in the published build and **v34 on main**. Two live numbers, one apart; say which.
 - **Submission state**, which is not a version at all: submitted, approved, or rejected.
 - **Desk notes**, which are rows in Postgres and can be added without a code change.
 
 The rendered history is on the [changelog](/changelog). Authored entries live in \`src/content/changelog.ts\`. Desk notes are not a release. They are a ledger.
 
-When you add a release, say which artifact moved. A contract bump that is not in the listing is not yet what Chrome will install — and between 2026-10-04 and 2026-10-27 there were thirteen of those in a row. A store update that does not bump the contract is still a release. A reviewed pull request is not a release at all — it is a promise with CI attached.
+When you add a release, say which artifact moved. A contract bump that is not in the listing is not yet what Chrome will install — which is exactly what v34 is today. Between 2026-10-04 and 2026-11-18 there were thirteen such bumps in a row, and they are the reason this section exists. A store update that does not bump the contract is still a release. A reviewed pull request is not a release at all — it is a promise with CI attached.
 `,
   },
   {
@@ -423,8 +423,8 @@ Account addresses and balances are not secrets, but they are not public telemetr
 
 - Do not request, store, print, or reveal a mnemonic, private key, or password.
 - Do not invent protocol behavior, token fees, explorer routes, name prices, or a \`window.thru\` provider.
-- Do not collapse the artifacts. The store serves 1.4.1 / contract v15 / 14 routes; main is 1.4.1 / contract v28 / 15 routes; the status document claims v18 with 124 methods. All three are live descriptions of this project.
-- Do not quote \`docs/STATUS_AND_ROADMAP.md\` version numbers without checking \`src/shared/contract/manifest.js\`; on main at \`1b9d096\` the doc says v18 and 124 while the code exports 28 and 144.
+- Do not collapse the artifacts. The store serves 1.6.0 / contract v33 / 154 methods / 15 routes; main is 1.6.0 / contract v34 / 155 methods / 15 routes; the status document now agrees with main. Do not repeat the old v15 / 83-method figures at a reader — they were true until 2026-11-18.
+- Do not quote \`docs/STATUS_AND_ROADMAP.md\` version numbers without checking \`src/shared/contract/manifest.js\`; on main at \`e454a0b\` the doc says v34 and 155 and the code agrees, but that agreement is recent and was false for all of October.
 - Do not treat a gated method as a feature. 43 DeFi methods exist and none is reachable.
 - Do not mark a smoke check passed because a Node test passed, and do not mark a name flow verified because a backend probe reached the chain.
 - Use official SDK and program surfaces when they exist. The pinned packages are the implementation authority for a checkout.
@@ -453,7 +453,7 @@ Authored product copy is TypeScript, so a change is reviewable.
 | File | What it feeds |
 | --- | --- |
 | src/content/site.ts | Name, warning, store link, listing facts, source contract facts, the store/source/doc tracks and the unverified block, nav |
-| src/content/drift.ts | The gap between the store build and main: version numbers, the v16 → v28 timeline, and the capability list |
+| src/content/drift.ts | The gap between the store build and main: version numbers, the v29 → v34 timeline, and what changed for a person |
 | src/content/features.ts | Feature groups and status badges |
 | src/content/routes.ts | The 15-route table |
 | src/content/security.ts | Principles, gaps, signing notes |
@@ -480,10 +480,10 @@ The canonical install URL is exported as \`chromeStoreUrl\` from \`src/content/s
 
 The content layer exports things that must not be edited as if they were one:
 
-- \`site.listing\` — only ever what the live Chrome Web Store page says. Re-read the page before touching it and record the date in \`verifiedOn\`. A submission, a merge, and a GitHub release are all forbidden from writing here; on 2026-10-27 a re-read confirmed nothing had changed since 2026-10-04.
-- \`storeStatus\` — the package in front of the store and the date it was published. It also carries the distance: 13 contract versions and 23 days.
-- \`release\` — the last merged, tagged source release (v1.4.1, cee006e). There has been no later tag.
-- \`source\` and \`site.contract\` — the code facts on main at \`1b9d096\`: contract v28, 144 methods, 15 routes, @thru 0.4.2, 36 local suites.
+- \`site.listing\` — only ever what the live Chrome Web Store page says. Re-read the page before touching it and record the date in \`verifiedOn\`. A submission, a merge, and a GitHub release are all forbidden from writing here; on 2026-11-24 a re-read found 1.6.0, 476 KiB and five users, up from 1.4.1, 272 KiB and three.
+- \`storeStatus\` — the package in front of the store and the date it was published. It also carries the distance: 1 contract version and 5 days.
+- \`release\` — the last merged, tagged source release (v1.6.0, d086011). v1.5.0 and v1.4.1 are the two before it.
+- \`source\` and \`site.contract\` — the code facts on main at \`e454a0b\`: contract v34, 155 methods, 15 routes, @thru 0.5.2, 41 suites plus 9 guard scripts.
 - \`auditedDoc\` and \`unverified\` — what the repository still claims about itself, and what nobody has ticked. Both exist so that "shipped" is never allowed to read as "verified".
 
 \`releaseTracks\` renders three of them on the status page and the homepage. When the store and the source converge — as they did on 2026-10-04 — say so; when they diverge — as they did on 2026-10-04 and every day since — say that too. Deleting a track is not allowed. The gap is the finding.

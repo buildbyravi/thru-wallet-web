@@ -13,7 +13,7 @@ export default function FeaturesPage() {
         path="/features"
         kicker="Features"
         title="A narrow wallet, labeled honestly."
-        lede="Stable means it is the product. Alpha means the code exists and a live or browser check is still open. New means the source has it and the 1.4.1 package in the store does not — you can build it, not install it. Planned means the extension cannot do it today."
+        lede="Stable means it is the product and it is in the package the store serves. Alpha means the code exists but a live or browser check is still open. New means the source has it and the 1.6.0 package does not — today that is one method, wallet.changePassword. Planned means the extension cannot do it today."
       />
       <div className="mt-12 space-y-14">
         {featureGroups.map((group) => (

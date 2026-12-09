@@ -27,20 +27,20 @@ export function llmsShort() {
 Chrome Web Store: ${chromeStoreUrl}
 Extension id: ${extensionId}
 Listing: ${site.listing.version} · updated ${site.listing.updated} · ${site.listing.size} · ${site.listing.permissions} permissions · ${site.listing.network} · ${site.listing.users}
-Listing re-read: ${site.listing.verifiedOn} — unchanged since publication
+Listing re-read: ${site.listing.verifiedOn}
 Extension source: ${site.repos.extension}
 Website source: ${site.repos.website}
 Privacy policy: ${privacyUrl}
 
 ${site.warning}
 
-## Three artifacts, one version string
+## Three artifacts that now nearly agree
 
-- Chrome Web Store: package ${drift.packageVersion}, published ${drift.storeDate}, contract ${drift.storeContract}, ${drift.storeMethods} methods, ${drift.storeRoutes} routes, ${drift.storePackages}. What Chrome installs. No Domain screen.
-- Source main at ${drift.sourceCommit} (${drift.sourceDate}): package still ${drift.packageVersion}, contract ${drift.sourceContract}, ${drift.sourceMethods} methods (${drift.sourceWalletCore} wallet-core + ${drift.sourceDefi} gated DeFi), ${drift.sourceRoutes} routes, ${drift.sourcePackages}. No tag after ${release.tag}.
-- docs/STATUS_AND_ROADMAP.md: still opens with contract ${auditedDoc.version}, ${auditedDoc.methods} methods against a ${auditedDoc.date} baseline.
+- Chrome Web Store: package ${drift.packageVersion} (tag ${drift.storeTag}), published ${drift.storeDate}, contract ${drift.storeContract}, ${drift.storeMethods} methods, ${drift.storeRoutes} routes, ${drift.storePackages}. What Chrome installs.
+- Source main at ${drift.sourceCommit} (${drift.sourceDate}): package ${drift.packageVersion}, contract ${drift.sourceContract}, ${drift.sourceMethods} methods (${drift.sourceWalletCore} wallet-core + ${drift.sourceName} name + ${drift.sourceDefi} gated DeFi), ${drift.sourceRoutes} routes, ${drift.sourcePackages}. ${release.tag} is the newest tag.
+- docs/STATUS_AND_ROADMAP.md: opens with contract ${auditedDoc.version} and ${auditedDoc.methods} methods, agreeing with src/.
 
-The store package was cut from the same commit as the source release (${drift.storeDate}). Contract v16 merged the same day, and main has been ${drift.contractVersions} contract versions ahead ever since — under one unchanged package number. Do not collapse them.
+The gap is ${drift.contractVersions} contract version and ${drift.methodsAdded} method: wallet.changePassword. That is a change of state, not a rounding. Between 2026-10-04 and 2026-11-18 the store sat on 1.4.1 / contract v15 / 83 methods while main ran to v28, and older text about this project still quotes those numbers. They describe October, not now.
 
 ## Source facts (main, read ${site.contract.checkedOn})
 
@@ -50,7 +50,7 @@ The store package was cut from the same commit as the source release (${drift.st
 - Packages ${source.sdk} and ${source.programs}; network ${source.network} (${source.rpc}) as the only connect-src
 - Permissions: ${source.permissions.join(", ")}
 - Local suite: ${source.tests} — deterministic, local, not a browser
-- The ${drift.sourceDefi}-method DeFi surface exists behind build-time flags that are all false. No swap, launchpad or prediction screen ships
+- The ${drift.sourceDefi}-method DeFi surface exists behind build-time flags that are all false. No swap, launchpad or prediction screen ships, in the store or on main
 - AGENTS.md rule 15: the frontend never waits on a chain read before first paint
 
 ## Domains (.thru)
@@ -62,7 +62,7 @@ The store package was cut from the same commit as the source release (${drift.st
 
 ## Not verified
 
-- ${unverified.checked} of ${unverified.cells} checkbox cells ticked in ${unverified.doc} as of ${unverified.checkedOn} (${unverified.rows} lines with checks)
+- ${unverified.checked} of ${unverified.cells} checkbox cells ticked in ${unverified.doc} as of ${unverified.checkedOn} (${unverified.rows} route rows, each checked in popup and side panel)
 - No recorded browser run of the published package at all
 - Token-program fee and the never-registered recipient owner case are unmeasured; no response reports a charged fee
 

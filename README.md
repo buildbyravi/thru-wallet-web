@@ -18,14 +18,14 @@ separately, with the date and the evidence it was read from.
 
 | Track | Value | Evidence |
 | --- | --- | --- |
-| Chrome Web Store | 1.4.1 · contract **v15** · 83 methods · 14 routes · @thru 0.4.1 | live listing, re-read 2026-10-27 |
-| Source `main` | **v28** · 144 methods (101 core + 43 gated DeFi) · 15 routes · @thru 0.4.2 | extension repo at `1b9d096`, 2026-10-27 |
-| Audited status doc | claims **v18** · 124 methods · baseline 2026-10-03 | `docs/STATUS_AND_ROADMAP.md` |
+| Chrome Web Store | **1.6.0** · contract **v33** · 154 methods · 15 routes · @thru 0.5.2 | live listing, re-read 2026-11-24 |
+| Source `main` | **1.6.0** · **v34** · 155 methods (89 core + 23 name + 43 gated DeFi) · 15 routes · @thru 0.5.2 | extension repo at `e454a0b`, 2026-11-24 |
+| Status doc | **v34** · 155 methods · baseline 2026-11-22 | `docs/STATUS_AND_ROADMAP.md` |
 
-The package number never moved past **1.4.1** and no tag was cut after **v1.4.1**, so a build from
-`main` and an install from the store answer to the same version string while speaking v28 and v15.
-Contract v16–v28 exist only in source. Verification is a fourth thing: **1 of 100** manual smoke
-cells is ticked, from a popup-only partial run on 2026-10-04.
+The package number moved twice — **v1.5.0** on 2026-11-18 and **v1.6.0** on 2026-11-19 — and the
+store took both, ending six weeks in which it served 1.4.1 at contract v15 while `main` ran to v28.
+The gap is now **one appended method**, `wallet.changePassword`. Verification is a fourth thing:
+**4 of 58** manual smoke cells are ticked, two of them from a real Chrome run on 2026-11-18.
 
 ## Stack
 
@@ -81,10 +81,10 @@ npm run typecheck  # tsc --noEmit
 
 | Route | What it is |
 | --- | --- |
-| `/` | Overview: hero, store plate, the three tracks, what 1.4.1 lacks, feature grid, security |
+| `/` | Overview: hero, store plate, the three tracks, what moved and for whom, feature grid, security |
 | `/install` | Store path vs unpacked path, and which contract each one gets |
 | `/features` | Feature index with status that matches the source, not the listing |
-| `/architecture` | Layered flow, boundaries, every documented contract change v5 → v28 |
+| `/architecture` | Layered flow, boundaries, every documented contract change v5 → v34 |
 | `/security` | Custody, signing, DOM ratchet, gated DeFi, open gaps |
 | `/status` | The three tracks, the 23-day timeline, the smoke checklist, roadmap |
 | `/changelog` | Authored release history + desk ledger from Postgres |
@@ -117,7 +117,7 @@ the page. `src/lib/seo.ts` turns an entry into Next metadata; the pages call
 
 | Surface | Route | Source |
 | --- | --- | --- |
-| Sitemap | `/sitemap.xml` | `src/app/sitemap.ts` — 21 indexable routes, `lastModified` from the newest changelog entry |
+| Sitemap | `/sitemap.xml` | `src/app/sitemap.ts` — 20 indexable routes, `lastModified` from the newest changelog entry |
 | Crawl policy | `/robots.txt` | `src/app/robots.ts` — allows crawlers and AI agents, disallows `/api/` and `/desk` |
 | Structured data | in every page | `src/components/JsonLd.tsx` — `Organization`, `WebSite`, `SoftwareApplication`, `BreadcrumbList`, `TechArticle`, `CollectionPage` |
 | Social card | `/opengraph-image` | `src/app/opengraph-image.tsx` |
@@ -134,7 +134,7 @@ Product copy is TypeScript, so every fact is reviewable in a diff.
 | File | Feeds |
 | --- | --- |
 | `src/content/site.ts` | Name, warning, store link, listing facts, store/source/doc blocks, `domains`, nav |
-| `src/content/drift.ts` | Store-vs-main gap: version numbers, v16 → v28 timeline, capability list |
+| `src/content/drift.ts` | Store-vs-main gap: version numbers, v29 → v34 timeline, what changed for a person |
 | `src/content/features.ts` | Feature groups and status badges |
 | `src/content/routes.ts` | The extension's 15-route table |
 | `src/content/architecture.ts` | Layer flow, boundaries, contract breaks |

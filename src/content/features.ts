@@ -50,14 +50,14 @@ export const features: Feature[] = [
   },
   {
     title: "Configurable auto-lock",
-    body: "Default 15 minutes, configurable from 0 to 240, and changing it is password-gated. Every API request stamps activity and background sync does not count, so the window measures idleness rather than its own heartbeat. Ctrl+L locks immediately. Shipped in the 1.4.1 package.",
+    body: "Default 15 minutes, configurable from 0 to 240, and changing it is password-gated. Every API request stamps activity and background sync does not count, so the window measures idleness rather than its own heartbeat. Ctrl+L locks immediately. Shipped since 1.4.1 and still in the 1.6.0 package.",
     status: "STABLE",
     group: "Wallet Core",
   },
   {
     title: "Routes paint before the network answers",
-    body: "Balances, token rows and history paint from network-scoped storage and are replaced when the chain replies. A dead RPC produces labelled stale data or an explicit unknown, never a spinner that owns the screen. This is AGENTS.md rule 15, dated 2026-10-26, and it is in the source only.",
-    status: "NEW",
+    body: "Balances, token rows and history paint from network-scoped storage and are replaced when the chain replies. A dead RPC produces labelled stale data or an explicit unknown, never a spinner that owns the screen. This is AGENTS.md rule 15, dated 2026-10-26, and it has been in every package since 1.5.0.",
+    status: "STABLE",
     group: "Wallet Core",
   },
   {
@@ -86,7 +86,7 @@ export const features: Feature[] = [
   },
   {
     title: "Repeat-transfer detection",
-    body: "Contract v15's tx.checkDuplicate catches the same recipient and amount inside 30 seconds, or a transfer still in flight, before signing. The duplicate card covers the whole pending window and the send continues only with an explicit allowDuplicate the backend enforces. Shipped in 1.4.1.",
+    body: "tx.checkDuplicate catches the same recipient and amount inside 30 seconds, or a transfer still in flight, before signing. The duplicate card covers the whole pending window and the send continues only with an explicit allowDuplicate the backend enforces. Shipped since 1.4.1, and since v29 the send itself also needs a confirmed review's consent token.",
     status: "STABLE",
     group: "Daily Use",
   },
@@ -117,19 +117,19 @@ export const features: Feature[] = [
   {
     title: "A Domain screen",
     body: "A fifteenth route, reached from a Domain tile beside Send and Receive. One search field, a debounced availability check in the background, and a status line that names the root it is actually asking about. Typing never waits on the chain.",
-    status: "NEW",
+    status: "STABLE",
     group: "Name Service",
   },
   {
     title: "Register a .thru name",
-    body: "Type a label, pick 1 to 10 years, read a quote derived from the on-chain registrar config, confirm in a sheet, sign. On Betanet the deployed custom registrar is the live .thru route at 0.000001 THRU per year, and the official paid registry is not initialized. One registration through the real background router produced an on-chain result and a lease owned by the test account on 2026-10-27.",
-    status: "NEW",
+    body: "Type a label, pick 1 to 10 years, read a quote derived from the on-chain registrar config, confirm in a sheet, sign. On Betanet the deployed custom registrar is the live .thru route at 0.000001 THRU per year, and the official paid registry is not initialized. The registrar has minted on chain twice: through the real background router on 2026-10-27, and as probe4pwpy.thru during the v1.6.0 release on 2026-11-19. Both prove the backend; neither is a recorded browser pass over the review sheet.",
+    status: "STABLE",
     group: "Name Service",
   },
   {
     title: "A primary name on the dashboard",
     body: "Link a name you provably own and the dashboard shows it. Linking verifies ownership with the always-on lookup read; it is a wallet-local, network-scoped record, not an on-chain claim, and it can be unlinked.",
-    status: "NEW",
+    status: "STABLE",
     group: "Name Service",
   },
   {
@@ -152,8 +152,8 @@ export const features: Feature[] = [
   },
   {
     title: "Tokens that announce themselves",
-    body: "token.discover scans cached history for incoming token mints, verifies each mint on chain, and registers only what the chain confirms. A mint that fails verification is not added, and a typed-in symbol is still not trusted. Called quietly from the dashboard in the source tree.",
-    status: "NEW",
+    body: "token.discover scans cached history for incoming token mints, verifies each mint on chain, and registers only what the chain confirms. A mint that fails verification is not added, and a typed-in symbol is still not trusted. Called quietly from the dashboard, and in the package since 1.5.0.",
+    status: "STABLE",
     group: "Token Work",
   },
   {

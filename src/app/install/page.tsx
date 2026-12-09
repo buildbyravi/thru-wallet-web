@@ -100,10 +100,10 @@ export default function InstallPage() {
           A store install is package {site.listing.version} from {formatDay(site.listing.updated)} — contract{" "}
           {drift.storeContract}, {drift.storeMethods} methods, {drift.storeRoutes} routes, {drift.storePackages}, and{" "}
           <span className="mono">{release.rpc}</span> as the only allowed connect-src. A build from{" "}
-          <span className="mono">main</span> is the same package number and a different wallet: contract{" "}
-          {drift.sourceContract}, {drift.sourceMethods} methods, {drift.sourceRoutes} routes,{" "}
-          {drift.sourcePackages}, plus the Domain screen. The listing has not moved since publication, and no tag after{" "}
-          {release.tag} exists.
+          <span className="mono">main</span> is the same package number and one method further on: contract{" "}
+          {drift.sourceContract}, {drift.sourceMethods} methods, the same {drift.sourceRoutes} routes and{" "}
+          {drift.sourcePackages}. The one difference is <span className="mono">wallet.changePassword</span>.{" "}
+          {release.tag} is the newest tag and the store already serves it.
         </p>
         <p className="mt-3 max-w-3xl text-sm text-warm">
           What neither path gives you: verification. {unverified.note}

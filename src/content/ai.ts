@@ -28,10 +28,10 @@ export const aiMcp = {
 } as const;
 
 export const aiReadFirst = [
-  "AGENTS.md — rules, commands, traps, reporting. Rule 15: the frontend never waits on RPC before first paint.",
+  "AGENTS.md — rules, commands, traps, reporting. Rule 15: the frontend never waits on RPC before first paint. Rule 29: one toast per submission.",
   "docs/DOCS_INDEX.md — documentation map.",
-  "docs/PROJECT_LEDGER.md — past, present, and future identifiers. Dated 2026-10-04; verify its numbers.",
-  "docs/STATUS_AND_ROADMAP.md — audited baseline and open checks. It says v18 and 124 methods against a v28/144 tree, so check src/shared/contract/manifest.js before quoting it.",
+  "docs/PROJECT_LEDGER.md — past, present, and future identifiers. It records the extension/store version as 1.6.0; verify its numbers against src/.",
+  "docs/STATUS_AND_ROADMAP.md — audited baseline and open checks. It now opens with contract v34 and 155 methods, matching src/shared/contract/manifest.js, but always check the manifest before quoting it: the document spent all of October saying v18 while the code ran to v28.",
   "docs/DECISIONS.md — durable decisions, including D-016 (the custom registrar) and D-003 (signing re-auth is opt-in).",
   "docs/BACKEND_GAPS.md — the exact supported/unsupported boundary per feature, including the domain registrar.",
   "extension.md — the Chrome Web Store listing copy, its permission justifications, and the listing changelog.",
@@ -54,9 +54,11 @@ Do not invent unsupported protocol behavior.
 Use official Thru SDK and program surfaces when available.
 Prefer the Chrome Web Store listing for a packaged install, and the extension repository for source.
 
-Three artifacts, three states, one version string:
-- Chrome Web Store: 1.4.1, updated 2026-10-04, contract v15, 83 methods, @thru 0.4.1, 14 routes, three users. Re-read on 2026-10-27; unchanged.
-- main at 1b9d096 (2026-10-27): package still 1.4.1, contract v28, 144 methods (101 wallet-core + 43 gated DeFi), @thru 0.4.2, 15 routes including /name. No tag after v1.4.1.
-- docs/STATUS_AND_ROADMAP.md: still opens with contract v18 and 124 methods against a 2026-10-03 baseline.
+Three artifacts that now nearly agree. Read them as one fact with one seam:
+- Chrome Web Store: 1.6.0, updated 2026-11-19, contract v33, 154 methods, @thru 0.5.2, 15 routes, five users. Re-read on 2026-11-24.
+- main at e454a0b (2026-11-24): tag and package 1.6.0, contract v34, 155 methods (89 wallet-core + 23 name + 43 gated DeFi), @thru 0.5.2, 15 routes. The only difference from the store is wallet.changePassword.
+- docs/STATUS_AND_ROADMAP.md: opens with contract v34 and 155 methods, agreeing with src/.
 
-Verification: 1 of 100 manual smoke cells is ticked, from a popup-only partial run on 2026-10-04. A backend .thru registration is on chain (2026-10-27); its rendered review flow is not verified. 36 suites and 2,082 local checks pass on main. Do not describe a local suite or a backend probe as browser verification, and do not describe the store package as current.`;
+Do not repeat the old figures. Between 2026-10-04 and 2026-11-18 the store sat at 1.4.1 / contract v15 / 83 methods while main ran to v28, and a lot of stale text still quotes that. If a page says v15 or 83 methods, it is describing October.
+
+Verification: 4 of 58 manual smoke cells are ticked. Both /faucet contexts were walked in real Chrome on 2026-11-18 (Chrome 150.0.7871.46); the third is a popup-only partial send from 2026-10-04 whose charged fee was never captured, and the fourth is a keyboard/focus note. The custom registrar has minted on chain twice (2026-10-27 through the API router, probe4pwpy.thru during the v1.6.0 release on 2026-11-19) but no one has recorded driving the rendered review flow. 41 suites plus 9 guard scripts pass on main. Do not describe a local suite or a backend probe as browser verification.`;

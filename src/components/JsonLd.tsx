@@ -31,11 +31,13 @@ export function SiteJsonLd() {
 /**
  * The extension itself. Homepage only — it describes the product, not every page.
  *
- * The node advertises `softwareVersion` 1.4.1 and installs from the Chrome Web Store, so its
+ * The node advertises `softwareVersion` 1.6.0 and installs from the Chrome Web Store, so its
  * featureList may only contain what that package carries. `NEW` means source-only and absent from
  * the store build, and `PLANNED` means absent entirely; listing either one would have the
  * structured data claim a capability the installable package does not have, which is the exact
- * conflation this site exists to prevent.
+ * conflation this site exists to prevent. As of v1.6.0 nothing but `wallet.changePassword` is
+ * source-only, so the filter excludes almost nothing — it stays because the rule, not the gap,
+ * is what keeps this honest.
  */
 export function SoftwareJsonLd() {
   const featureList = features
@@ -95,7 +97,7 @@ export function ChangelogJsonLd() {
             "Dated entries recording which artifact moved — the Chrome Web Store package, the source tree, or the status document.",
           path: "/changelog",
           datePublished: oldest?.date ?? "2026-10-04",
-          dateModified: newest?.date ?? "2026-10-27",
+          dateModified: newest?.date ?? "2026-11-24",
         }),
       ])}
     />

@@ -83,7 +83,7 @@ export default async function StatusPage() {
             <div>
               <dt className="label text-dim">Package version</dt>
               <dd className="mt-1">
-                {site.contract.package} — unchanged since {release.tag}
+                {site.contract.package} — tag {release.tag}, also what the store serves
               </dd>
             </div>
             <div>
@@ -92,9 +92,9 @@ export default async function StatusPage() {
             </div>
           </dl>
           <p className="mt-4 text-sm text-warm">
-            Checked on {site.contract.checkedOn}: {drift.sourceWalletCore} wallet-core methods plus{" "}
-            {drift.sourceDefi} gated DeFi methods, {site.contract.sdk} and {site.contract.programs}, and a clean{" "}
-            <span className="mono">dist/</span> build. No tag after {release.tag} exists.
+            Checked on {site.contract.checkedOn}: {drift.sourceWalletCore} wallet-core methods, {drift.sourceName}{" "}
+            name methods and {drift.sourceDefi} gated DeFi methods, {site.contract.sdk} and {site.contract.programs},
+            and a clean <span className="mono">dist/</span> build. {release.tag} is the newest tag.
           </p>
         </div>
         <div className="rounded-2xl border-l-2 border-alert bg-alert-soft/50 p-5">
@@ -106,19 +106,19 @@ export default async function StatusPage() {
             desktop notifications, and inactivity-based auto-lock.
           </p>
           <p className="mt-3 text-sm text-warm">
-            What it does not get you: the Domain screen, token discovery, cached-first painting,
-            the 0.4.2 packages, or any of contract {drift.sourceContract}&rsquo;s {drift.sourceMethods} methods. The
-            listing was re-read on {site.listing.verifiedOn} and still reports{" "}
-            <strong className="font-normal text-ink">{site.listing.users}</strong>, so this is not an adoption story.
-            It is an unpublished-source story.
+            What it does not get you is one method: <span className="mono">wallet.changePassword</span>, the whole of
+            contract {drift.sourceContract}. Everything else — the Domain screen, token discovery, cached-first
+            painting, the 0.5.2 packages — is in the package now. That is a change of state worth recording: for six
+            weeks this page said the opposite, and the listing was re-read on {site.listing.verifiedOn} to be sure.
           </p>
           <p className="mt-3 text-sm text-warm">
-            Two things are also still true. The repository&rsquo;s status document describes contract{" "}
-            {auditedDoc.version} with {auditedDoc.methods} methods against a {auditedDoc.date} baseline, and exactly{" "}
+            Two things are still true, and one of them is the same as ever. The repository&rsquo;s status document now
+            describes contract {auditedDoc.version} with {auditedDoc.methods} methods and agrees with main — but
+            exactly{" "}
             <strong className="font-normal text-ink">
               {unverified.checked} of {unverified.cells} cells
             </strong>{" "}
-            in {unverified.doc} is ticked.
+            in {unverified.doc} are ticked. Shipping is not verification.
           </p>
           <p className="mt-3 text-sm text-warm">Listing facts re-read from the live store page on {site.listing.verifiedOn}.</p>
         </div>
@@ -127,9 +127,9 @@ export default async function StatusPage() {
       <section className="mt-14">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <p className="label text-accent-dark">Not in any package</p>
+            <p className="label text-accent-dark">The contract ledger</p>
             <h2 className="mt-2 font-serif text-3xl font-light tracking-[-0.03em]">
-              The {drift.days} days the store has not seen.
+              Six versions, five of them now in the store.
             </h2>
           </div>
           <a
@@ -142,9 +142,10 @@ export default async function StatusPage() {
           </a>
         </div>
         <p className="mt-3 max-w-3xl text-sm text-warm">
-          Contract versions {drift.contractVersions}, in order, each merged to main and shipped to nobody. The net
-          effect is {drift.methodsAdded} more declared methods — {drift.walletCoreAdded} wallet-core, {drift.sourceDefi}{" "}
-          gated DeFi — a fifteenth route, and two retired signing paths. The package manifest has said 1.4.1 throughout.
+          Contract v29 through v34, in order. Five of the six are in the package the store serves; v34 is the
+          exception, and it is {drift.methodsAdded} method. Read this as the record of how the six-week gap closed,
+          not as a list of things you cannot install. For the six weeks before 2026-11-18 it was exactly that list,
+          and this page said so.
         </p>
         <ol className="mt-6 divide-y divide-rule border-y border-rule">
           {contractTimeline.map((entry) => (
