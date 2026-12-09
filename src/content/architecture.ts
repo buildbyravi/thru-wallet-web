@@ -15,7 +15,7 @@ export const architectureFlow = [
     layer: "API router",
     path: "src/background/api-router.js",
     detail:
-      "Every request is checked against the append-only manifest, auth tier, sender context, and JSON-serializable contract. Unknown methods fail closed. Nine methods are signing-gated in v28; name.register is one of them.",
+      "Every request is checked against the append-only manifest, auth tier, sender context, and JSON-serializable contract. Unknown methods fail closed. Ten methods are signing-gated in v34; name.register is one of them.",
   },
   {
     layer: "Services",
@@ -33,7 +33,7 @@ export const architectureFlow = [
     layer: "Sacred adapters",
     path: "src/lib/vault.js · thru-client.js · networks.js",
     detail:
-      "Crypto, session, and keyring; Thru RPC, transaction, and program code; and network config stay behind strict import boundaries. Program addresses are read from the pinned @thru/programs 0.4.2 release, not pasted in as strings.",
+      "Crypto, session, and keyring; Thru RPC, transaction, and program code; and network config stay behind strict import boundaries. Program addresses are read from the pinned @thru/programs 0.5.2 release, not pasted in as strings.",
   },
 ] as const;
 
@@ -46,12 +46,12 @@ export const boundaries = [
   "Network-specific data belongs in network config, not a module constant. Adding a network is one entry plus a CSP origin, and the check script fails if those two disagree.",
   "The frontend never waits on an RPC read before its first paint. Cached state or an explicit unknown — never a spinner (AGENTS.md rule 15, 2026-10-26).",
   "DeFi is build-time gated with no URL or storage override. A flag flip is a reviewed commit, not a runtime switch.",
-  "A package version is not a contract version. 1.4.1 describes both an 83-method build in the store and a 144-method tree on main.",
+  "A package version is a contract version only when a release cuts both. 1.6.0 is the tag and the listing; it is v33, and main is v34.",
   "Thru is not EVM. Other wallets are UX references only.",
 ] as const;
 
-// The contract is append-only except for documented breaks. Everything from v16 up is on main
-// and in no published package; the store build is v15.
+// The contract is append-only except for documented breaks. Everything from v16 through v33 is in
+// the published 1.6.0 package; v34 is the only version main holds and the store does not.
 export const contractBreaks = [
   { version: "v5", change: "Existing signing methods moved to auth: 'signing'." },
   { version: "v6", change: "Reset confirmation and auto-lock changes hardened in the background." },
@@ -62,7 +62,7 @@ export const contractBreaks = [
   {
     version: "v16",
     change:
-      "Removes tx.send and token.transfer. 83 methods become 81 — the first time the count has gone down. Merged 2026-10-04, after the store package was built.",
+      "Removes tx.send and token.transfer. 83 methods become 81 — the first time the count has gone down. Merged 2026-10-04, after the 1.4.1 package was built, and first shipped to users in 1.5.0.",
   },
   {
     version: "v17–v18",
@@ -85,5 +85,20 @@ export const contractBreaks = [
     version: "v28",
     change:
       "Name signing requests carry the reviewed network, account, price and expiry, and account switching is locked while a registration is pending. .thru only; .id stays resolution data.",
+  },
+  {
+    version: "v29–v32",
+    change:
+      "The review pipeline and its consent token. tx.prepareReview turns a typed intent into a canonical review with a bindingHash, tx.confirmReview revalidates it before minting single-use submit instructions, and the background refuses any value-moving handler called without that consent. Tracked domains and bidirectional reverse resolution land alongside it.",
+  },
+  {
+    version: "v33",
+    change:
+      "token.importVerified persists chain-verified decimals and fences the record to the network generation, so a chain reset cannot leave a stale token looking live. This is the contract the store serves in 1.6.0.",
+  },
+  {
+    version: "v34",
+    change:
+      "wallet.changePassword requires an unlocked session and the current password, refuses reuse of it, and reports a failed session write instead of claiming the change landed. The one method main holds and the store does not.",
   },
 ] as const;

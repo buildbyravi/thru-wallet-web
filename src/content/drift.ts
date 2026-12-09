@@ -1,33 +1,57 @@
-// What moved in the extension between the build the Chrome Web Store serves and the tree on
-// `main`, read from the extension repository on 2026-10-27 at 1b9d096.
+// What the Chrome Web Store serves and what `main` holds, read from the extension repository on
+// 2026-11-24 at e454a0b and from the live store listing on 2026-11-24.
 //
-// The store package and the source tree were the same build on 2026-10-04. They have not been
-// the same build since contract v16 merged on 2026-10-04. Nothing in this file is a version bump: the manifest still
-// says 1.4.1, no tag after v1.4.1 exists, and the listing still reads 1.4.1 / 2026-10-04. What
-// changed is the code underneath that one unchanged string.
+// This file used to record a 13-version gap: a 1.4.1 package frozen on 2026-10-04 while main ran
+// ahead through contract v28. That is no longer the story. The package moved twice — 1.5.0 on
+// 2026-11-18 and 1.6.0 on 2026-11-19 — and the store now serves 1.6.0 at contract v33. Main is one
+// contract version and one method ahead of it.
+//
+// The honest number is small now. Writing a small number is the point: this site exists to say
+// what is true, and a permanent alarm about a gap that closed would be a lie a reader could check
+// in thirty seconds.
 
 export const drift = {
-  storeContract: "v15",
-  storeMethods: 83,
-  storeRoutes: 14,
-  storePackages: "@thru 0.4.1",
-  storeDate: "2026-10-04",
-  sourceContract: "v28",
-  sourceMethods: 144,
-  sourceWalletCore: 101,
+  // The live listing, re-read 2026-11-24: version 1.6.0, updated 2026-11-19, 476 KiB, 5 users.
+  storeContract: "v33",
+  storeMethods: 154,
+  storeWalletCore: 88,
+  storeName: 23,
+  storeDefi: 43,
+  storeRoutes: 15,
+  storePackages: "@thru 0.5.2",
+  storeTag: "v1.6.0",
+  storeDate: "2026-11-19",
+
+  // `main` at e454a0b, 2026-11-24.
+  sourceContract: "v34",
+  sourceMethods: 155,
+  sourceWalletCore: 89,
+  sourceName: 23,
   sourceDefi: 43,
   sourceRoutes: 15,
-  sourcePackages: "@thru 0.4.2",
-  sourceDate: "2026-10-27",
-  sourceCommit: "1b9d096",
-  contractVersions: 13,
-  methodsAdded: 61,
-  walletCoreAdded: 20,
-  routesAdded: 1,
-  withdrawnMethods: 2,
-  days: 23,
-  packageVersion: "1.4.1",
-  latestTag: "v1.4.1",
+  sourcePackages: "@thru 0.5.2",
+  sourceDate: "2026-11-24",
+  sourceCommit: "e454a0b",
+  packageVersion: "1.6.0",
+  latestTag: "v1.6.0",
+
+  // v33 → v34 is one appended method, wallet.changePassword. Everything else — the route set, the
+  // package pins, the flag state, the DeFi surface — is identical.
+  contractVersions: 1,
+  methodsAdded: 1,
+  walletCoreAdded: 1,
+  nameAdded: 0,
+  routesAdded: 0,
+  withdrawnMethods: 0,
+  days: 5,
+
+  // The two releases that closed the old gap, kept because the dates are load-bearing: 1.5.0
+  // carried the review-consent work through v29–v33, and 1.6.0 carried the SDK 0.5.2 pin and the
+  // BIP-44 coin-type move.
+  releasesSinceOldSnapshot: [
+    { version: "v1.5.0", date: "2026-11-18", note: "@thru 0.4.4, review consent through v32, live registrar registration" },
+    { version: "v1.6.0", date: "2026-11-19", note: "@thru 0.5.2, BIP-44 coin type 8478, registrar recompiled and live" },
+  ],
 } as const;
 
 export interface TimelineEntry {
@@ -37,100 +61,80 @@ export interface TimelineEntry {
   detail: string;
 }
 
-// Every contract version after the one in the store package, in order. Dates are the dates the
-// change landed on main, read from git. This is a contract ledger, not a release ledger: not one
-// of these versions has been published to the Chrome Web Store.
+// Contract versions that landed after v28 — the last one this site used to record as
+// "unpublished". These are now history, not drift: every one of them is in a tag the store serves,
+// except v34, which is the single version main holds and the store does not.
 export const contractTimeline: TimelineEntry[] = [
   {
-    version: "v16",
-    date: "2026-10-04",
-    title: "Two signing paths retired",
-    detail:
-      "tx.send and token.transfer are removed after every shipped caller moved to the checked methods that bind the reviewed account and network at the background boundary. 83 methods become 81 — the only time this count has gone down.",
-  },
-  {
-    version: "v17–v19",
-    date: "2026-10-08",
-    title: "43-method DeFi surface, and name reads go live",
-    detail:
-      "program.*, feed.*, market.*, risk.*, launchpad.*, dex.*, intent.* and desktop.open are declared behind build-time flags that are false in every build — reads answer explicit unsupported states, and the one signing method refuses FEATURE_DISABLED. The same drop makes name.lookup, name.checkAvailability and name.getCanonicalRoot always-on truth asks while initRoot and setRecord stay gated.",
-  },
-  {
-    version: "v20–v21",
-    date: "2026-10-09",
-    title: "A native-send intent pipeline behind the gate, and a primary name",
-    detail:
-      "The intent methods gain a network-scoped store and a bindingHash-pinned submit, still behind DEFI_INTENT. name.getPrimary, linkPrimary and unlinkPrimary keep a wallet-local, network-scoped 'my name' for the dashboard; linking verifies ownership with the lookup read and signs nothing.",
-  },
-  {
-    version: "v22",
-    date: "2026-10-10",
-    title: "Paid .thru lease registry reads and writes",
-    detail:
-      "Registrar config and lease reads plus purchase, renew and claim-expired, built from first-party formats. The fee policy copies the first-party builder: 0n header fee, because the registrar prices in its own payment token.",
-  },
-  {
-    version: "v23–v24",
-    date: "2026-10-23",
-    title: "name.register becomes a real signed write",
-    detail:
-      "Free registration beneath a canonical root, auth tightened from unlocked to signing. The wire format is first-party and the program fee is 0n by construction; a root whose authority is another key refuses the signer rather than pretending.",
-  },
-  {
-    version: "v25",
-    date: "2026-10-25",
-    title: "A second .thru registration provider",
-    detail:
-      "The deployed thru-custom-registrar joins /name. Two pure reads expose the derived config and the per-label lease; name.register gains optional via and years, and an absent via keeps the old path byte-identical.",
-  },
-  {
-    version: "v26",
-    date: "2026-10-26",
-    title: "Token auto-discovery",
-    detail:
-      "token.discover scans cached history for incoming token mints, verifies each mint on chain, and registers only chain-verified records. The same day the swap slice shipped with its flags on — and the DEX screen was withdrawn again hours later.",
-  },
-  {
-    version: "v27",
-    date: "2026-10-26",
-    title: "The frontend never waits on RPC",
-    detail:
-      "token.getCachedBalances adds a storage-only snapshot of the last chain-verified token rows, so a route can paint before the network answers. It is now a hard rule in AGENTS.md: cached state or an explicit unknown, never a spinner.",
-  },
-  {
-    version: "v28",
+    version: "v29",
     date: "2026-10-27",
-    title: ".thru only, with reviewed facts bound to the signature",
+    title: "One review pipeline for every value-moving action",
     detail:
-      "The domain flow drops .id minting, offers one .thru registration path selected from live registrar facts, confirms in a sheet, and carries the reviewed network, account, price and expiry into the signing request. Account switching is locked while a registration is pending.",
+      "tx.prepareReview turns a typed intent into a canonical review with a bindingHash, tx.confirmReview revalidates TTL, binding, account, network and chain facts before minting the exact submit instructions, and tx.discardReview drops it. None of the three signs; submission still goes through each operation's own signing method. Shipped in 1.5.0.",
+  },
+  {
+    version: "v30",
+    date: "2026-10-28",
+    title: "Tracked domains, imported rather than guessed",
+    detail:
+      "Versioned tracked-domain reads, imports and selection, with the older primary-name aliases preserved. Shipped in 1.5.0.",
+  },
+  {
+    version: "v31",
+    date: "2026-10-29",
+    title: "Reverse resolution, both ways",
+    detail:
+      "Bidirectional reverse domain resolution, so an address can answer with its name and a name with its address. name.setRecord leaves the NAME_SERVICE gate under the same rule v23 used for name.register: it is a real signed write, so it is signing-gated. Shipped in 1.5.0.",
+  },
+  {
+    version: "v32",
+    date: "2026-11-02",
+    title: "The consent token becomes part of the wire",
+    detail:
+      "The background review consent token is enforced across value-moving handlers. A signing method called without the consent a confirmed review mints fails with REVIEW_REQUIRED. Shipped in 1.5.0.",
+  },
+  {
+    version: "v33",
+    date: "2026-11-16",
+    title: "Token import that proves decimals on chain",
+    detail:
+      "token.importVerified persists chain-verified decimals and fences them to the network generation. Legacy metadata import stays compatible. This is the version the store serves: 1.6.0 carries it.",
+  },
+  {
+    version: "v34",
+    date: "2026-11-24",
+    title: "Change the master password without losing the vault",
+    detail:
+      "wallet.changePassword requires an unlocked session and re-authentication with the current password, then writes the session before reporting success — a failed session write is reported rather than swallowed. This is the one method main has and the store package does not.",
   },
 ];
 
-// The capability-level read. Contract numbers are countable; these are the sentences a person
-// would actually care about, and each one is still source-and-evidence, not a store fact.
+// What changed for a person holding the extension, rather than for the contract. Two of these are
+// the ones that matter most and neither is a feature: the derivation path moved, and the password
+// can now be changed.
 export const sinceStore = [
   {
-    key: "domains",
-    title: "A Domain screen that registers a .thru name",
+    key: "derivation",
+    title: "A new derivation path, and new addresses",
     detail:
-      "ENS-style: one search field, a background availability check, a years stepper, an explicit review sheet, then a signed registration. Prices come from the on-chain registrar config, never a hardcoded number.",
+      "The BIP-44 coin type moved from 9999 to 8478 (m/44'/8478'/index'/0'), following @thru/sdk 0.5.x. An existing seed keyring derives different addresses after this upgrade. There is deliberately no migration adapter and no per-keyring coin-type field: the owner declined that path (D-030), so re-import the phrase elsewhere if you need the old addresses.",
+  },
+  {
+    key: "password",
+    title: "Change the master password",
+    detail:
+      "wallet.changePassword re-authenticates with the current password, refuses a reuse of it, writes the re-encrypted session before reporting success, and surfaces a failed write instead of claiming the change landed. This is main's only addition over the store package.",
+  },
+  {
+    key: "consent",
+    title: "A review you have to confirm before anything signs",
+    detail:
+      "Every value-moving path now goes through tx.prepareReview and tx.confirmReview, and the background mints a single-use consent token that the signing handler checks. A handler called without it fails REVIEW_REQUIRED rather than trusting the screen that called it.",
   },
   {
     key: "tokens",
-    title: "Tokens that announce themselves",
+    title: "Token import that verifies on chain",
     detail:
-      "Incoming token mints found in cached history are verified on chain and added to the registry. A mint that fails verification is not added, and a typed-in symbol is still not trusted.",
-  },
-  {
-    key: "paint",
-    title: "Routes that paint before the network answers",
-    detail:
-      "Balances, history and token rows hydrate from scoped storage first and replace the placeholder when the chain replies. A dead RPC now shows stale-but-labelled data rather than an empty screen.",
-  },
-  {
-    key: "defi",
-    title: "A DeFi backend nobody can reach",
-    detail:
-      "43 methods for discovery, quotes, prepared intents, market reads and a launchpad surface exist in the contract with every DEFI_* flag false. A live AMM swap was executed on Betanet on 2026-10-26; the screen was withdrawn the same day.",
+      "token.importVerified reads decimals and metadata from the mint itself, persists nothing it could not verify, and fences the record to the network generation so a chain reset cannot leave a stale token looking live.",
   },
 ] as const;

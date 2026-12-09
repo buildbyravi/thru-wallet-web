@@ -16,7 +16,7 @@ export default function ArchitecturePage() {
         path="/architecture"
         kicker="Architecture"
         title="Authority sits in the background."
-        lede={`${architectureFlow.length} layers. ${routeCount} routes on main, ${site.storeBuild.routes} in the store package. Contract ${site.contract.version} with ${site.contract.methods} methods on main, ${site.storeBuild.contract} with ${site.storeBuild.methods} in the package Chrome installs, and ${auditedDoc.version} in a status document that has not caught up. The UI asks. The background decides.`}
+        lede={`${architectureFlow.length} layers. ${routeCount} routes on main, ${site.storeBuild.routes} in the store package. Contract ${site.contract.version} with ${site.contract.methods} methods on main, ${site.storeBuild.contract} with ${site.storeBuild.methods} in the package Chrome installs, and ${auditedDoc.version} in the repository's own status document, which now agrees with main. The UI asks. The background decides.`}
       />
       <div className="mt-10">
         <ArchDiagram />
@@ -37,7 +37,7 @@ export default function ArchitecturePage() {
       <section className="mt-14">
         <h2 className="font-serif text-3xl font-light tracking-[-0.03em]">Fifteen routes</h2>
         <p className="mt-3 max-w-2xl text-warm">
-          One stack. No legacy popup fallback. Every route is mounted by the lifecycle test in no-vault, locked, and unlocked states — 1,041 checks. The Domain screen is the fifteenth, added 2026-10-09 and present in no published package.
+          One stack. No legacy popup fallback. Every route is mounted by the lifecycle test in no-vault, locked, and unlocked states. The Domain screen is the fifteenth, added 2026-10-09 and shipped to users in 1.6.0.
         </p>
         <div className="mt-6">
           <RouteTable />
@@ -46,7 +46,7 @@ export default function ArchitecturePage() {
       <section className="mt-14">
         <h2 className="font-serif text-3xl font-light tracking-[-0.03em]">Documented contract breaks</h2>
         <p className="mt-3 max-w-2xl text-warm">
-          The contract is append-only, except these changes, which are called out rather than hidden. Anything from v16 up is on main and in no published package: the store build stopped at v15 on 2026-10-04.
+          The contract is append-only, except these changes, which are called out rather than hidden. Everything from v16 through v33 is in the 1.6.0 package the store serves; v34 is the only version on main that no package contains.
         </p>
         <ol className="mt-6 divide-y divide-rule border-y border-rule">
           {contractBreaks.map((item) => (

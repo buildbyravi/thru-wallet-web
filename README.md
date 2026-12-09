@@ -18,14 +18,14 @@ separately, with the date and the evidence it was read from.
 
 | Track | Value | Evidence |
 | --- | --- | --- |
-| Chrome Web Store | 1.4.1 · contract **v15** · 83 methods · 14 routes · @thru 0.4.1 | live listing, re-read 2026-10-27 |
-| Source `main` | **v28** · 144 methods (101 core + 43 gated DeFi) · 15 routes · @thru 0.4.2 | extension repo at `1b9d096`, 2026-10-27 |
-| Audited status doc | claims **v18** · 124 methods · baseline 2026-10-03 | `docs/STATUS_AND_ROADMAP.md` |
+| Chrome Web Store | **1.6.0** · contract **v33** · 154 methods · 15 routes · @thru 0.5.2 | live listing, re-read 2026-11-24 |
+| Source `main` | **1.6.0** · **v34** · 155 methods (89 core + 23 name + 43 gated DeFi) · 15 routes · @thru 0.5.2 | extension repo at `e454a0b`, 2026-11-24 |
+| Status doc | **v34** · 155 methods · baseline 2026-11-22 | `docs/STATUS_AND_ROADMAP.md` |
 
-The package number never moved past **1.4.1** and no tag was cut after **v1.4.1**, so a build from
-`main` and an install from the store answer to the same version string while speaking v28 and v15.
-Contract v16–v28 exist only in source. Verification is a fourth thing: **1 of 100** manual smoke
-cells is ticked, from a popup-only partial run on 2026-10-04.
+The package number moved twice — **v1.5.0** on 2026-11-18 and **v1.6.0** on 2026-11-19 — and the
+store took both, ending six weeks in which it served 1.4.1 at contract v15 while `main` ran to v28.
+The gap is now **one appended method**, `wallet.changePassword`. Verification is a fourth thing:
+**4 of 58** manual smoke cells are ticked, two of them from a real Chrome run on 2026-11-18.
 
 ## Stack
 
@@ -81,15 +81,15 @@ npm run typecheck  # tsc --noEmit
 
 | Route | What it is |
 | --- | --- |
-| `/` | Overview: hero, store plate, the three tracks, what 1.4.1 lacks, feature grid, security |
+| `/` | Overview: hero, store plate, the three tracks, what moved and for whom, feature grid, security |
 | `/install` | Store path vs unpacked path, and which contract each one gets |
 | `/features` | Feature index with status that matches the source, not the listing |
-| `/architecture` | Layered flow, boundaries, every documented contract change v5 → v28 |
+| `/architecture` | Layered flow, boundaries, every documented contract change v5 → v34 |
 | `/security` | Custody, signing, DOM ratchet, gated DeFi, open gaps |
 | `/status` | The three tracks, the 23-day timeline, the smoke checklist, roadmap |
 | `/changelog` | Authored release history + desk ledger from Postgres |
 | `/privacy` | The privacy policy, published here (replaces the GitHub link) |
-| `/docs` | Docs hub, 11 pages under `/docs/[slug]` |
+| `/docs` | Docs hub, 10 pages under `/docs/[slug]` |
 | `/agents` | MCP policy for AI agents |
 | `/desk` | Password-gated editor for notes and smoke marks |
 
@@ -102,7 +102,7 @@ npm run typecheck  # tsc --noEmit
 | `/llms.txt` | Short context: store link, three tracks, hard "do not" rules |
 | `/llms-full.txt` | Everything above plus routes, features, gaps, roadmap, policy, changelog, docs |
 | `/api/catalog` | Listing, `storeBuild`, `contract`, `source`, `drift`, `domains`, `auditedDoc`, `unverified`, desk counts |
-| `/api/doc?slug=` | One document as JSON; no slug lists the index |
+| `/api/doc?slug=` | One document as JSON; no slug lists the index. A retired slug resolves to its successor and adds `redirectedFrom` |
 | `/api/changelog` | Authored history |
 | `/api/field` | `GET` notes; `POST` requires an authenticated desk session |
 | `/api/health` | Database reachability |
@@ -117,7 +117,7 @@ the page. `src/lib/seo.ts` turns an entry into Next metadata; the pages call
 
 | Surface | Route | Source |
 | --- | --- | --- |
-| Sitemap | `/sitemap.xml` | `src/app/sitemap.ts` — 21 indexable routes, `lastModified` from the newest changelog entry |
+| Sitemap | `/sitemap.xml` | `src/app/sitemap.ts` — 20 indexable routes, `lastModified` from the newest changelog entry |
 | Crawl policy | `/robots.txt` | `src/app/robots.ts` — allows crawlers and AI agents, disallows `/api/` and `/desk` |
 | Structured data | in every page | `src/components/JsonLd.tsx` — `Organization`, `WebSite`, `SoftwareApplication`, `BreadcrumbList`, `TechArticle`, `CollectionPage` |
 | Social card | `/opengraph-image` | `src/app/opengraph-image.tsx` |
@@ -134,14 +134,14 @@ Product copy is TypeScript, so every fact is reviewable in a diff.
 | File | Feeds |
 | --- | --- |
 | `src/content/site.ts` | Name, warning, store link, listing facts, store/source/doc blocks, `domains`, nav |
-| `src/content/drift.ts` | Store-vs-main gap: version numbers, v16 → v28 timeline, capability list |
+| `src/content/drift.ts` | Store-vs-main gap: version numbers, v29 → v34 timeline, what changed for a person |
 | `src/content/features.ts` | Feature groups and status badges |
 | `src/content/routes.ts` | The extension's 15-route table |
 | `src/content/architecture.ts` | Layer flow, boundaries, contract breaks |
 | `src/content/security.ts` | Principles, gaps, signing notes, network preconditions |
 | `src/content/roadmap.ts` | Numbered open and blocked steps, recorded done |
 | `src/content/changelog.ts` | Authored release history |
-| `src/content/docs.ts` | Docs hub markdown (11 pages) |
+| `src/content/docs.ts` | Docs hub markdown (10 pages) |
 | `src/content/privacy.ts` | The policy rendered at `/privacy` |
 | `src/content/smoke.ts` | Smoke checklist seed, open doc slots |
 | `src/content/seeds.ts` | Field notes used when Postgres is absent |
@@ -183,6 +183,40 @@ Vercel builds `main` with `next build`. `next.config.ts` sets a CSP (`default-sr
 ancestors), `Referrer-Policy`, `X-Content-Type-Options`, `X-Frame-Options` and `Permissions-Policy`
 on every route. Set `DATABASE_URL` and `DESK_PASSWORD` in the project environment to enable the desk;
 the public pages work without either.
+
+There is no Cloudflare configuration in this repository — no `wrangler.toml`/`wrangler.jsonc`, no
+`_headers`, no `_redirects`, no `functions/`, no adapter dependency. **Vercel is the only
+deployment.** Nothing here is built or served by Cloudflare.
+
+### The red `Cloudflare Pages` check
+
+Pull requests show a failing **`Cloudflare Pages`** check. It is not this project's build, and a
+code change cannot make it pass. Evidence, so nobody has to re-derive it:
+
+- It fails on `main` at `3d44427` — a commit that is merged, deployed and healthy on Vercel.
+- It failed on every commit of PR #6, and was **absent** on every commit of PR #5.
+- It appears as a *check run* attributed to a Cloudflare GitHub App, not as a GitHub Deployment:
+  the repository's deployments are all created by `vercel[bot]`, in `Preview` and `Production`.
+- `gh run list` finds nothing for it; its only detail is a build log behind a Cloudflare dashboard
+  login at `dash.cloudflare.com/.../pages/view/thruwallet/...`.
+
+It cannot be fixed by configuration, for two independent reasons:
+
+1. **No adapter supports this Next version.** This repo is on Next `16.2.6`. The legacy adapter
+   `@cloudflare/next-on-pages` peer-caps Next at `>=14.3.0 && <=15.5.2` and is superseded. The
+   current adapter `@opennextjs/cloudflare` requires `next >=15.5.29 <16 || >=16.4.5` — and the
+   newest published Next is `16.5.1`, so a Cloudflare target would mean upgrading Next by two minor
+   versions to satisfy an optional second host.
+2. **A static-only Pages build cannot run this app.** Even ignoring the adapter, the site is not
+   static: `/api/*` routes, `/desk`, and the Postgres-backed desk need a request-time runtime, and
+   dynamic route params plus `revalidate = 300` assume Next's server. Exporting `out/` would turn
+   several routes into 404s while silently dropping the desk.
+
+`main` is mergeable with the check red — GitHub reports `mergeStateStatus: UNSTABLE`, not
+`BLOCKED`, so the check is not a required status. Treat green Vercel as the gate. If the noise is
+unwanted, the fix is account-level, not repository-level: disconnect the `thruwallet` Pages project
+from this repository in the Cloudflare dashboard. Do not add an adapter to a repository that does
+not deploy there.
 
 ## Links
 

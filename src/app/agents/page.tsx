@@ -62,7 +62,7 @@ export default function AgentsPage() {
             .
           </p>
           <p className="mt-3">
-            <Link className="text-link" href="/docs/mcp-and-ai">
+            <Link className="text-link" href="/docs/ai-and-mcp">
               Full reading policy
             </Link>
           </p>

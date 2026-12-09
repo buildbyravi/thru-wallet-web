@@ -12,6 +12,39 @@ export interface ChangelogEntry {
 export const changelog: ChangelogEntry[] = [
   {
     version: "site",
+    date: "2026-11-24",
+    title: "The store caught up, so this site stopped saying it hadn't",
+    tag: "RELEASE",
+    summary:
+      "The Chrome Web Store sat on 1.4.1 / contract v15 / 83 methods for six weeks while main ran to v28, and this whole site was built to say so. On 2026-11-18 and 2026-11-19 the project cut v1.5.0 and v1.6.0 and the store took both. The gap is now one appended method. Rewriting the site to say that is the work of this update.",
+    changes: [
+      "Store facts re-read from the live listing on 2026-11-24: version 1.6.0, updated 2026-11-19, 476 KiB, five users, five screenshots. Up from 1.4.1, 272 KiB and three users.",
+      "Contract v28 / 144 methods / @thru 0.4.2 becomes v34 / 155 methods / @thru 0.5.2 on main, and v33 / 154 in the package the store serves. The method split moved with it: 72 locked-callable, 61 unlocked, 12 password-gated, 10 signing-gated.",
+      "The v16 → v28 contract timeline became v29 → v34, and it reads differently: five of the six are now in the store, where before none were. The new entries cover the review pipeline and its consent token (v29–v32), verified token import (v33), and password change (v34).",
+      "BIP-44 coin type moved 9999 → 8478 under D-030, which means an existing seed keyring derives different addresses after the upgrade. That is the most consequential change for anyone already holding a wallet, so it leads the homepage card rather than sitting in a contract note.",
+      "The repository's status document stopped being a third, slower clock: it now opens with contract v34 and 155 methods and names src/ as authoritative. This site had been quoting it as evidence of drift; it is now evidence of the drift closing.",
+      "The manual smoke checklist was rewritten for the 15-route wallet: 58 judgeable cells, 4 ticked, replacing 100 cells with 1 ticked. The two new ticks are both /faucet contexts from a real Chrome run on 2026-11-18. The count went down; the honesty went up.",
+      "Feature statuses moved with the package. The Domain screen, .thru registration, the primary name, token auto-discovery and cached-first painting are STABLE, not NEW — 'source only' now means wallet.changePassword and nothing else.",
+      "Bugs found while updating: the drift file's contract comment claimed the llms files read retiredDocSlugs, which they never did and should not; and the auth split still summed to the old 144, which the build-time assertion would have thrown on.",
+    ],
+  },
+  {
+    version: "site",
+    date: "2026-10-30",
+    title: "Two AI documents become one, and the retired route keeps its links",
+    tag: "DOCS",
+    summary:
+      "The audit found /docs/ai-and-mcp and /docs/mcp-and-ai answering one question with near-identical titles — two pages competing for a single query. They are one document now, and the dropped slug redirects permanently instead of disappearing.",
+    changes: [
+      "/docs/ai-and-mcp is the survivor: reading order, allowed reads, protected intents, forbidden tools, the non-negotiable rules, and this site's machine surfaces, in one page.",
+      "/docs/mcp-and-ai is retired and answers a 308 to /docs/ai-and-mcp — Next.js returns 308 for a permanent redirect, not 301 — so inbound links and anything already indexed land on the merged document rather than a 404. /api/doc?slug=mcp-and-ai keeps answering, with redirectedFrom set.",
+      "The docs hub now lists ten documents, not eleven. The /docs JSON-LD description reads its count from the content array instead of repeating a number that has to be edited by hand.",
+      "The agents page links to the survivor directly rather than through the redirect.",
+      "Nothing about the extension moved; this is a documentation and routing change.",
+    ],
+  },
+  {
+    version: "site",
     date: "2026-10-30",
     title: "One description, one canonical, and one file to edit them in",
     tag: "DOCS",

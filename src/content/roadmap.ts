@@ -10,24 +10,24 @@ export interface RoadmapItem {
 export const roadmap: RoadmapItem[] = [
   {
     step: "01",
-    title: "Publish the source the store has not seen",
+    title: "Ship the one method the store has not seen",
     status: "open",
     detail:
-      "The 1.4.1 package went live on 2026-10-04 and nothing has been submitted since. Main is now 13 contract versions ahead: 20 new wallet-core methods, a 43-method gated DeFi surface, a fifteenth route, and @thru 0.4.2. The manifest still says 1.4.1 and no tag was cut, so the store build and a fresh build answer to one version string while speaking contract v15 and v28. Bump the package and the tag, then submit.",
+      "Mostly done. The six-week gap closed on 2026-11-18 and 2026-11-19, when v1.5.0 and then v1.6.0 were cut and the store took both; the listing now serves 1.6.0 at contract v33. What is left is v34's single appended method, wallet.changePassword, which exists on main and in no package a user can install. Cut v1.6.1 or v1.7.0 with it. The reason this stays near the top is that the previous version string sat unchanged for six weeks while thirteen contract versions went by.",
   },
   {
     step: "02",
     title: "Verify the package a real user can install",
     status: "open",
     detail:
-      "One cell of 100 in docs/MANUAL_SMOKE_CHECKLIST.md is ticked, and that cell belongs to a popup-only send on 2026-10-04 whose charged fee was not captured. Install the published package — not a local dist/ — and run the runbook against it, then repeat against main, whose Domain screen has never been opened in Chrome at all.",
+      "Four cells of 58 in docs/MANUAL_SMOKE_CHECKLIST.md are ticked. Both /faucet contexts were walked in real Chrome on 2026-11-18; the other two are a popup-only send from 2026-10-04 whose charged fee was never captured, and a keyboard/focus note. Install the published 1.6.0 package — not a local dist/ — and run the runbook against it. The Domain screen, the review cards, token import and notification delivery have no recorded browser pass.",
   },
   {
     step: "03",
     title: "Drive the domain flow by hand",
     status: "open",
     detail:
-      "One .thru registration through the real background API router returned an on-chain execution result on 2026-10-27 and a follow-up read confirmed the lease owner. That proves the backend write, not the screen. Search, quote, years stepper, review sheet, password prompt, confirmation, primary-name link, and an account switch attempted mid-flow all need a person, a popup, and a side panel.",
+      "The custom registrar has minted on chain twice: once through the real background API router on 2026-10-27 with the lease owner confirmed by a follow-up read, and once as probe4pwpy.thru during the v1.6.0 release on 2026-11-19 with vmError 0. Both prove the program and the backend. Neither proves the screen. Search, quote, tier pill, years stepper, review sheet, password prompt, confirmation, primary-name link, and an account switch attempted mid-flow all need a person, a popup, and a side panel.",
   },
   {
     step: "04",
@@ -68,14 +68,18 @@ export const roadmap: RoadmapItem[] = [
 
 export const completed = [
   "Legacy launchpad, DEX, and prediction UI deleted and guarded out of dist/. The backend namespace survives behind a flag that is false.",
-  "Route lifecycle tests mount all 15 routes in no-vault, locked, and unlocked states — 1,041 checks, including the Domain screen.",
+  "Route lifecycle tests mount all 15 routes in no-vault, locked, and unlocked states, including the Domain screen.",
   "Contract v16 retired the unbound tx.send and token.transfer after every shipped caller moved to checked methods.",
   "Contract v17 and v18 appended the 43-method DeFi surface with no existing shape changed and every flag off.",
   "Contract v19 to v22: name reads, the native-send intent pipeline behind its gate, primary-name records, and the paid-lease registrar surface.",
   "Contract v23: name.register became a real, signed, fee-0n registration beneath a canonical root — and a .id root controlled by another key refuses the signer instead of failing later.",
   "Contract v25 and D-016: the thru-custom-registrar deployed and initialized on Betanet, verified end to end with vmError 0 on 2026-10-25.",
   "Contract v26 to v28: token auto-discovery, storage-only cached balances, and reviewed name-signing facts with account-switch locking.",
-  "@thru/sdk and @thru/programs moved 0.4.1 → 0.4.2 on 2026-10-23, with the account-table sort proven by an in-process sentinel rather than assumed.",
-  "36 local suites green on 2026-10-27 (2,082 checks) and a clean dist/ build. Deterministic, local, and not a browser.",
-  "Released in v1.4.1 and never superseded: Design System v2, betanet, @thru 0.4.1, the token drawer, verified custom tokens, desktop notifications, and duplicate detection. Published 2026-10-04 and still the only installable package.",
+  "Contract v29 to v32: one review pipeline for every value-moving action, tracked domains, bidirectional reverse resolution, and a background consent token that a signing handler must present.",
+  "Contract v33: token.importVerified persists chain-verified decimals and fences the record to the network generation.",
+  "Contract v34: wallet.changePassword re-authenticates, refuses password reuse, and reports a failed session write.",
+  "@thru/sdk and @thru/programs moved 0.4.1 → 0.4.2 → 0.4.4 → 0.5.2, with the account-table sort proven by an in-process sentinel rather than assumed.",
+  "BIP-44 coin type moved 9999 → 8478 (m/44'/8478'/index'/0') under D-030. This is a deliberate break for existing seed keyrings, not silent drift: an old phrase derives new addresses, and no migration adapter was added by owner decision.",
+  "41 local suites plus 9 architectural guard scripts green on main (2026-11-24) and a clean dist/ build. Deterministic, local, and not a browser.",
+  "Released in v1.4.1 and carried forward: Design System v2, betanet, the token drawer, verified custom tokens, desktop notifications, and duplicate detection. Superseded by v1.5.0 on 2026-11-18 and v1.6.0 on 2026-11-19 — the first releases to reach the store since October.",
 ] as const;

@@ -61,11 +61,12 @@ naming the file. Drift now breaks the build instead of the copy.
 
 These need a content or product decision, or the change is riskier than the smell.
 
-1. **Two documents answer one question.** `/docs/ai-and-mcp` ("AI agents and MCP") and
-   `/docs/mcp-and-ai` ("MCP and AI policy") — near-identical titles, 0.13 word overlap. They
-   compete for the same query. Recommend merging into one and 301-ing the other, but that changes
-   the "eleven documents" count repeated in `seo.ts`, the docs hub, `/llms.txt` and this repo's
-   README, so it should be one deliberate edit rather than a drive-by.
+1. ~~**Two documents answer one question.**~~ **Resolved 2026-10-30** in the follow-up commit.
+   `/docs/ai-and-mcp` and `/docs/mcp-and-ai` had near-identical titles and a 0.13 word overlap,
+   competing for one query. They are merged into `/docs/ai-and-mcp`; `/docs/mcp-and-ai` 308s to it,
+   so inbound links and indexed URLs land on the survivor. The "eleven documents" count is now ten
+   everywhere, and the `/docs` JSON-LD description derives it from `docs.length` rather than
+   repeating a literal.
 2. **`ensureCatalog()` runs on every read.** Two SELECTs — and a possible insert — before each
    `listNotes` / `listSmoke` call, i.e. on every ISR revalidation and every `/api/*` hit. It is a
    cheap query today. A module-level "already seeded" flag would remove it, but that assumes a
@@ -76,9 +77,12 @@ These need a content or product decision, or the change is riskier than the smel
 4. **Two navigation lists.** `SiteFooter` hardcodes 5 of the 9 `site.nav` entries again. Adding a
    page means editing both.
 5. **Install commands appear twice** — `/` and `/install`, differing by one `npm audit` line.
-6. **Docs prose repeats content-layer facts.** `docs.ts` states "contract v28, 144 methods" in
-   sentences. Correct today and dated in prose, but it will drift. Rendering those numbers from
-   `site.contract` inside the markdown would mean templating the docs.
+6. **Docs prose repeats content-layer facts.** `docs.ts` states "contract v34, 155 methods" in
+   sentences. Correct today and dated in prose, but it will drift — and on 2026-11-24 it did:
+   every one of those sentences still described v28 / 144 from the previous snapshot and had to be
+   corrected by hand across thirteen files. Rendering the numbers from `site.contract` inside the
+   markdown would mean templating the docs; until then, this item is a standing warning rather than
+   a closed one.
 7. **Template residue.** `src/db/index.ts` caches its pool on
    `globalThis.__arenaNextJsPostgresqlPool`, a name from the starter template.
 
@@ -87,14 +91,15 @@ These need a content or product decision, or the change is riskier than the smel
 - **Links.** All 28 distinct internal `href` targets across 12 pages return 200, as do
   `/llms.txt`, `/llms-full.txt`, `/sitemap.xml`, `/robots.txt`, `/manifest.webmanifest`,
   `/opengraph-image`, `/api/catalog`, `/api/doc?slug=overview`, `/api/health`.
-- **Markdown.** All 11 documents parse with no ragged tables, no missing separator rows, no
+- **Markdown.** All documents parse with no ragged tables, no missing separator rows, no
   duplicate bullets or duplicate table headers (which would have produced React key collisions).
 - **Seeds.** 28 notes with unique titles and valid dates; 19 smoke keys, unique and in sort order;
   no duplicate changelog `version+date` pairs; no entry with an empty `changes` array.
 - **Features.** 31 features, 6 groups, no duplicate titles, no unknown group, no empty group.
 - **Numbers agree.** `routeCount` = `drift.sourceRoutes` = `site.routesCount` = 15; the four-way
-  method split sums to `site.contract.methods` = 144; `unverified` reports 1 of 100 cells, matching
-  `heroMetrics`.
+  method split sums to `site.contract.methods` = 155; `unverified` reports 4 of 58 cells, matching
+  `heroMetrics`. (At the time of this audit the split summed to 144 and the smoke count was 1 of
+  100; both moved with the 2026-11-24 extension snapshot.)
 - **Imports and exports.** No unused import and no unused export beyond what Next resolves by
   convention (`GET`, `POST`, `generateMetadata`, `generateStaticParams`, `viewport`,
   `contentType`).

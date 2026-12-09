@@ -114,7 +114,7 @@ start with the pages that matter:
 | --- | --- | --- |
 | 1 | `/` | The brand query and the strongest page. |
 | 2 | `/install` | The page a person searching "thru wallet chrome extension" wants. |
-| 3 | `/docs` | Hub for eleven documents. |
+| 3 | `/docs` | Hub for ten documents. |
 | 4 | `/features` | Answers "what does it do". |
 | 5 | `/docs/name-service` | The one surface no other Thru source documents. |
 | 6 | `/security`, `/architecture`, `/status` | Depth for anyone evaluating the extension. |

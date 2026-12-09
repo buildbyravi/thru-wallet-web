@@ -72,35 +72,35 @@ export const smokeSeed = [
   {
     itemKey: "token-drawer",
     label: "Token drawer opens from the balance box",
-    detail: "Shipped in 1.4.1, unverified in a browser. Click, Enter, and Space on the balance box all slide the drawer up. Search filters it. No inline token ledger returns.",
+    detail: "Shipped since 1.4.1, unverified in a browser. Click, Enter, and Space on the balance box all slide the drawer up. Search filters it. No inline token ledger returns.",
     status: "open",
     sort: 11,
   },
   {
     itemKey: "custom-token",
     label: "Add a custom token by contract address",
-    detail: "Shipped in 1.4.1, unverified in a browser. The chain supplies symbol and decimals through token.readMint. A bad address fails visibly instead of adding a token with typed metadata.",
+    detail: "Shipped since 1.4.1, unverified in a browser. The chain supplies symbol and decimals through token.readMint; since v33 the verified import persists them and fences the record to the network generation. A bad address fails visibly instead of adding a token with typed metadata.",
     status: "open",
     sort: 12,
   },
   {
     itemKey: "desktop-notification",
     label: "Desktop notification on confirm and fail",
-    detail: "Shipped in 1.4.1, unverified in a browser. Chrome must actually post it, the Settings toggle must suppress it, and the body must carry no amount, address, or signature.",
+    detail: "Shipped since 1.4.1, unverified in a browser. Chrome must actually post it, the Settings toggle must suppress it, and the body must carry no amount, address, or signature.",
     status: "open",
     sort: 13,
   },
   {
     itemKey: "inactivity-lock",
     label: "Auto-lock measures real idleness",
-    detail: "Shipped in 1.4.1, unverified in a browser. Leave the wallet idle past the window and confirm it locks; keep using it and confirm it does not. Background sync must not count as activity.",
+    detail: "Shipped since 1.4.1, unverified in a browser. Leave the wallet idle past the window and confirm it locks; keep using it and confirm it does not. Background sync must not count as activity.",
     status: "open",
     sort: 14,
   },
   {
     itemKey: "duplicate-send",
     label: "Repeat transfer is caught before signing",
-    detail: "Shipped in 1.4.1, contract v15. Send the same amount to the same recipient twice inside 30 seconds and confirm the second one requires an explicit confirmation.",
+    detail: "Shipped since 1.4.1. Send the same amount to the same recipient twice inside 30 seconds and confirm the second one requires an explicit confirmation — and that since v32 it also cannot sign without the consent token a confirmed review mints.",
     status: "open",
     sort: 15,
   },
@@ -121,7 +121,7 @@ export const smokeSeed = [
   {
     itemKey: "domain-switch-lock",
     label: "Account switching is locked mid-registration",
-    detail: "Contract v28. Start a registration and try to switch accounts before signing. The switch must be refused rather than quietly changing what the signature covers.",
+    detail: "Contract v28 and later. Start a registration and try to switch accounts before signing. The switch must be refused rather than quietly changing what the signature covers.",
     status: "open",
     sort: 18,
   },
@@ -138,7 +138,7 @@ export const docSlots = [
   {
     title: "Store submission transcript",
     detail:
-      "The next package has to be cut, bumped and submitted. Record the version, the tag, the submission date and the approval date as separate events — the 1.4.0/1.4.1 sequence is the reason this slot exists.",
+      "u1.6.0 is tagged and published. What is left is v34's wallet.changePassword: cut the next package with it. Record the version, the tag, the submission date and the approval date as separate events — the 1.4.0/1.4.1 sequence, and the six weeks 1.4.1 then sat there, are the reason this slot exists.",
   },
   {
     title: "Domain run transcript",

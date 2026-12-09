@@ -32,7 +32,7 @@ const columns = [
       { href: site.repos.website, label: "Website source", external: true },
       { href: site.links.thruDocs, label: "Thru docs", external: true },
       { href: site.links.explorer, label: "Thru explorer", external: true },
-      { href: site.links.release, label: "Release v1.4.1", external: true },
+      { href: site.links.release, label: `Release ${release.tag}`, external: true },
       { href: site.links.telegramGroup, label: "Telegram group", external: true },
       { href: site.links.license, label: "MIT license", external: true },
     ],

@@ -49,7 +49,7 @@ export const routes: RouteSeo[] = [
     title: "Thru Wallet — self-custody Chrome extension for Thru betanet",
     absolute: true,
     description:
-      "Unofficial self-custody Chrome extension for Thru's Layer 1 betanet: a local key vault, THRU transfers, and .thru names. Store build 1.4.1; source at v28.",
+      "Unofficial self-custody Chrome extension for Thru's Layer 1 betanet: a local key vault, THRU transfers, and .thru names. Store build 1.6.0; source at v34.",
     keywords: [
       "Thru Wallet",
       "Thru wallet extension",
@@ -98,7 +98,7 @@ export const routes: RouteSeo[] = [
     path: "/docs",
     title: "Documentation",
     description:
-      "Eleven documents on Thru Wallet: install, architecture, security model, the name service, agent and MCP policy, and the content guide behind every number.",
+      "Ten documents on Thru Wallet: install, architecture, security model, the name service, agent and MCP policy, and the content guide behind every number.",
     keywords: [
       "Thru Wallet docs",
       "Thru Wallet documentation",
@@ -126,7 +126,7 @@ export const routes: RouteSeo[] = [
     path: "/architecture",
     title: "Architecture",
     description:
-      "Five layers and one direction of trust: UI routes, the bridge, the API router, services, and sacred adapters, behind contract v28's 144 methods and 15 routes.",
+      "Five layers and one direction of trust: UI routes, the bridge, the API router, services, and sacred adapters, behind contract v34's 155 methods and 15 routes.",
     keywords: [
       "Thru Wallet architecture",
       "Chrome extension architecture",
@@ -137,10 +137,10 @@ export const routes: RouteSeo[] = [
   },
   {
     path: "/status",
-    title: "Status: three artifacts, one version string",
+    title: "Status: three artifacts, and the gap that closed",
     description:
-      "The Chrome Web Store build, the source tree and the repository's own status document, side by side: contract v15 against v28, and 1 of 100 smoke cells ticked.",
-    keywords: ["Thru Wallet status", "Thru Wallet version", "Thru contract v28"],
+      "The Chrome Web Store build, the source tree and the repository's own status document side by side: contract v33 against v34, one method apart, and 4 of 58 smoke cells ticked.",
+    keywords: ["Thru Wallet status", "Thru Wallet version", "Thru contract v34"],
     priority: 0.6,
     changeFrequency: "daily",
     deskDriven: true,
