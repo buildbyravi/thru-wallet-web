@@ -102,7 +102,7 @@ npm run typecheck  # tsc --noEmit
 | `/llms.txt` | Short context: store link, three tracks, hard "do not" rules |
 | `/llms-full.txt` | Everything above plus routes, features, gaps, roadmap, policy, changelog, docs |
 | `/api/catalog` | Listing, `storeBuild`, `contract`, `source`, `drift`, `domains`, `auditedDoc`, `unverified`, desk counts |
-| `/api/doc?slug=` | One document as JSON; no slug lists the index |
+| `/api/doc?slug=` | One document as JSON; no slug lists the index. A retired slug resolves to its successor and adds `redirectedFrom` |
 | `/api/changelog` | Authored history |
 | `/api/field` | `GET` notes; `POST` requires an authenticated desk session |
 | `/api/health` | Database reachability |
