@@ -54,6 +54,10 @@ const nextConfig: NextConfig = {
     return [
       { source: "/extension", destination: "/install", permanent: true },
       { source: "/chrome", destination: "/install", permanent: true },
+      // The two AI documents were merged into one on 2026-10-30. The retired slug keeps its
+      // inbound links and whatever Google already indexed by redirecting permanently rather than
+      // 404ing; it also left the sitemap the same day.
+      { source: "/docs/mcp-and-ai", destination: "/docs/ai-and-mcp", permanent: true },
     ];
   },
   async rewrites() {

@@ -13,6 +13,21 @@ export const changelog: ChangelogEntry[] = [
   {
     version: "site",
     date: "2026-10-30",
+    title: "Two AI documents become one, and the retired route keeps its links",
+    tag: "DOCS",
+    summary:
+      "The audit found /docs/ai-and-mcp and /docs/mcp-and-ai answering one question with near-identical titles — two pages competing for a single query. They are one document now, and the dropped slug redirects permanently instead of disappearing.",
+    changes: [
+      "/docs/ai-and-mcp is the survivor: reading order, allowed reads, protected intents, forbidden tools, the non-negotiable rules, and this site's machine surfaces, in one page.",
+      "/docs/mcp-and-ai is retired and 301s to /docs/ai-and-mcp, so inbound links and anything already indexed land on the merged document rather than a 404.",
+      "The docs hub now lists ten documents, not eleven. The /docs JSON-LD description reads its count from the content array instead of repeating a number that has to be edited by hand.",
+      "The agents page links to the survivor directly rather than through the redirect.",
+      "Nothing about the extension moved; this is a documentation and routing change.",
+    ],
+  },
+  {
+    version: "site",
+    date: "2026-10-30",
     title: "One description, one canonical, and one file to edit them in",
     tag: "DOCS",
     summary:

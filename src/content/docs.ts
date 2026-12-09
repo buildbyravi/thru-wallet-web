@@ -362,14 +362,32 @@ When you add a release, say which artifact moved. A contract bump that is not in
 `,
   },
   {
+    // Two documents used to answer one question here — "ai-and-mcp" (the policy tables) and
+    // "mcp-and-ai" (the reading order) — with near-identical titles competing for one query. They
+    // are one document now. The retired slug 301s to this one; see next.config.ts.
     slug: "ai-and-mcp",
     title: "AI agents and MCP",
-    description: "Allowed reads, protected intents, and tools that must not exist.",
+    description:
+      "What an agent may read, what it may prepare, what it must refuse — and the files to read first.",
     tag: "AI",
     markdown: `
 Prefer the official read-only explorer MCP for live chain queries: [scan.thru.org/api/mcp](https://scan.thru.org/api/mcp). Protocol context starts at [thru.org/docs/llm.txt](https://thru.org/docs/llm.txt).
 
 A local wallet companion is a plan, not a shipped server.
+
+## Read in this order
+
+When working on the extension:
+
+1. \`AGENTS.md\`
+2. \`docs/DOCS_INDEX.md\`
+3. \`docs/STATUS_AND_ROADMAP.md\`
+4. \`docs/DECISIONS.md\`
+5. \`docs/BACKEND_GAPS.md\`
+6. \`CONTEXT.md\`
+7. [https://thru.org/docs/llm.txt](https://thru.org/docs/llm.txt)
+
+For this website, start with [\`/llms.txt\`](/llms.txt) and [\`/llms-full.txt\`](/llms-full.txt).
 
 ## Allowed reads
 
@@ -400,25 +418,6 @@ Preparation only. The human reviews in the extension. The background signs after
 - Raw decrypted vault access, or arbitrary \`chrome.storage\` access
 
 Account addresses and balances are not secrets, but they are not public telemetry either. This website does not ask for them.
-`,
-  },
-  {
-    slug: "mcp-and-ai",
-    title: "MCP and AI policy",
-    description: "How an agent should read this site and the extension repository without overstating either.",
-    tag: "AI",
-    markdown: `
-Read in this order when working on the extension:
-
-1. \`AGENTS.md\`
-2. \`docs/DOCS_INDEX.md\`
-3. \`docs/STATUS_AND_ROADMAP.md\`
-4. \`docs/DECISIONS.md\`
-5. \`docs/BACKEND_GAPS.md\`
-6. \`CONTEXT.md\`
-7. [https://thru.org/docs/llm.txt](https://thru.org/docs/llm.txt)
-
-For this website, start with [\`/llms.txt\`](/llms.txt) and [\`/llms-full.txt\`](/llms-full.txt).
 
 ## Rules that do not soften
 

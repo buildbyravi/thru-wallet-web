@@ -61,11 +61,12 @@ naming the file. Drift now breaks the build instead of the copy.
 
 These need a content or product decision, or the change is riskier than the smell.
 
-1. **Two documents answer one question.** `/docs/ai-and-mcp` ("AI agents and MCP") and
-   `/docs/mcp-and-ai` ("MCP and AI policy") — near-identical titles, 0.13 word overlap. They
-   compete for the same query. Recommend merging into one and 301-ing the other, but that changes
-   the "eleven documents" count repeated in `seo.ts`, the docs hub, `/llms.txt` and this repo's
-   README, so it should be one deliberate edit rather than a drive-by.
+1. ~~**Two documents answer one question.**~~ **Resolved 2026-10-30** in the follow-up commit.
+   `/docs/ai-and-mcp` and `/docs/mcp-and-ai` had near-identical titles and a 0.13 word overlap,
+   competing for one query. They are merged into `/docs/ai-and-mcp`; `/docs/mcp-and-ai` 301s to it,
+   so inbound links and indexed URLs land on the survivor. The "eleven documents" count is now ten
+   everywhere, and the `/docs` JSON-LD description derives it from `docs.length` rather than
+   repeating a literal.
 2. **`ensureCatalog()` runs on every read.** Two SELECTs — and a possible insert — before each
    `listNotes` / `listSmoke` call, i.e. on every ISR revalidation and every `/api/*` hit. It is a
    cheap query today. A module-level "already seeded" flag would remove it, but that assumes a
@@ -87,7 +88,7 @@ These need a content or product decision, or the change is riskier than the smel
 - **Links.** All 28 distinct internal `href` targets across 12 pages return 200, as do
   `/llms.txt`, `/llms-full.txt`, `/sitemap.xml`, `/robots.txt`, `/manifest.webmanifest`,
   `/opengraph-image`, `/api/catalog`, `/api/doc?slug=overview`, `/api/health`.
-- **Markdown.** All 11 documents parse with no ragged tables, no missing separator rows, no
+- **Markdown.** All documents parse with no ragged tables, no missing separator rows, no
   duplicate bullets or duplicate table headers (which would have produced React key collisions).
 - **Seeds.** 28 notes with unique titles and valid dates; 19 smoke keys, unique and in sort order;
   no duplicate changelog `version+date` pairs; no entry with an empty `changes` array.

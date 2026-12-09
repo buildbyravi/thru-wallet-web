@@ -98,7 +98,7 @@ export const routes: RouteSeo[] = [
     path: "/docs",
     title: "Documentation",
     description:
-      "Eleven documents on Thru Wallet: install, architecture, security model, the name service, agent and MCP policy, and the content guide behind every number.",
+      "Ten documents on Thru Wallet: install, architecture, security model, the name service, agent and MCP policy, and the content guide behind every number.",
     keywords: [
       "Thru Wallet docs",
       "Thru Wallet documentation",

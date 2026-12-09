@@ -73,7 +73,7 @@ export function DocsCollectionJsonLd() {
       data={graph([
         collectionNode({
           name: `${site.name} documentation`,
-          description: "Eleven documents describing the extension and this website.",
+          description: `${docs.length} documents describing the extension and this website.`,
           path: "/docs",
           items: docs.map((doc) => ({ name: doc.title, path: `/docs/${doc.slug}` })),
         }),

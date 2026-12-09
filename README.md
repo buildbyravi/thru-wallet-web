@@ -89,7 +89,7 @@ npm run typecheck  # tsc --noEmit
 | `/status` | The three tracks, the 23-day timeline, the smoke checklist, roadmap |
 | `/changelog` | Authored release history + desk ledger from Postgres |
 | `/privacy` | The privacy policy, published here (replaces the GitHub link) |
-| `/docs` | Docs hub, 11 pages under `/docs/[slug]` |
+| `/docs` | Docs hub, 10 pages under `/docs/[slug]` |
 | `/agents` | MCP policy for AI agents |
 | `/desk` | Password-gated editor for notes and smoke marks |
 
@@ -141,7 +141,7 @@ Product copy is TypeScript, so every fact is reviewable in a diff.
 | `src/content/security.ts` | Principles, gaps, signing notes, network preconditions |
 | `src/content/roadmap.ts` | Numbered open and blocked steps, recorded done |
 | `src/content/changelog.ts` | Authored release history |
-| `src/content/docs.ts` | Docs hub markdown (11 pages) |
+| `src/content/docs.ts` | Docs hub markdown (10 pages) |
 | `src/content/privacy.ts` | The policy rendered at `/privacy` |
 | `src/content/smoke.ts` | Smoke checklist seed, open doc slots |
 | `src/content/seeds.ts` | Field notes used when Postgres is absent |
