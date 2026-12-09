@@ -15,17 +15,20 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const { slug } = await params;
-  if (!getDoc(slug)) {
+  const doc = getDoc(slug);
+  if (!doc) {
     return { title: "Document not found", robots: { index: false, follow: true } };
   }
-  return pageMetadata(`/docs/${slug}`);
+  // Key the metadata off the resolved slug: a retired slug resolves to a document that is served
+  // at another path, and that path is the one the metadata map holds.
+  return pageMetadata(`/docs/${doc.slug}`);
 }
 
 export default async function DocPage({ params }: { params: Promise<Params> }) {
   const { slug } = await params;
   const doc = getDoc(slug);
   if (!doc) notFound();
-  const index = docs.findIndex((item) => item.slug === slug);
+  const index = docs.findIndex((item) => item.slug === doc.slug);
   const previous = docs[index - 1];
   const next = docs[index + 1];
 
@@ -41,8 +44,8 @@ export default async function DocPage({ params }: { params: Promise<Params> }) {
             <Link
               key={item.slug}
               href={`/docs/${item.slug}`}
-              className={`block py-1 text-sm ${item.slug === slug ? "text-ink" : "text-warm hover:text-ink"}`}
-              aria-current={item.slug === slug ? "page" : undefined}
+              className={`block py-1 text-sm ${item.slug === doc.slug ? "text-ink" : "text-warm hover:text-ink"}`}
+              aria-current={item.slug === doc.slug ? "page" : undefined}
             >
               {item.title}
             </Link>

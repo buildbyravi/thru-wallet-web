@@ -63,7 +63,7 @@ These need a content or product decision, or the change is riskier than the smel
 
 1. ~~**Two documents answer one question.**~~ **Resolved 2026-10-30** in the follow-up commit.
    `/docs/ai-and-mcp` and `/docs/mcp-and-ai` had near-identical titles and a 0.13 word overlap,
-   competing for one query. They are merged into `/docs/ai-and-mcp`; `/docs/mcp-and-ai` 301s to it,
+   competing for one query. They are merged into `/docs/ai-and-mcp`; `/docs/mcp-and-ai` 308s to it,
    so inbound links and indexed URLs land on the survivor. The "eleven documents" count is now ten
    everywhere, and the `/docs` JSON-LD description derives it from `docs.length` rather than
    repeating a literal.

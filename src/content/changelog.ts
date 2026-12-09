@@ -19,7 +19,7 @@ export const changelog: ChangelogEntry[] = [
       "The audit found /docs/ai-and-mcp and /docs/mcp-and-ai answering one question with near-identical titles — two pages competing for a single query. They are one document now, and the dropped slug redirects permanently instead of disappearing.",
     changes: [
       "/docs/ai-and-mcp is the survivor: reading order, allowed reads, protected intents, forbidden tools, the non-negotiable rules, and this site's machine surfaces, in one page.",
-      "/docs/mcp-and-ai is retired and 301s to /docs/ai-and-mcp, so inbound links and anything already indexed land on the merged document rather than a 404.",
+      "/docs/mcp-and-ai is retired and answers a 308 to /docs/ai-and-mcp — Next.js returns 308 for a permanent redirect, not 301 — so inbound links and anything already indexed land on the merged document rather than a 404. /api/doc?slug=mcp-and-ai keeps answering, with redirectedFrom set.",
       "The docs hub now lists ten documents, not eleven. The /docs JSON-LD description reads its count from the content array instead of repeating a number that has to be edited by hand.",
       "The agents page links to the survivor directly rather than through the redirect.",
       "Nothing about the extension moved; this is a documentation and routing change.",

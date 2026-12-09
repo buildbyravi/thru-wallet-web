@@ -364,7 +364,7 @@ When you add a release, say which artifact moved. A contract bump that is not in
   {
     // Two documents used to answer one question here — "ai-and-mcp" (the policy tables) and
     // "mcp-and-ai" (the reading order) — with near-identical titles competing for one query. They
-    // are one document now. The retired slug 301s to this one; see next.config.ts.
+    // are one document now. The retired slug 308s to this one; see next.config.ts.
     slug: "ai-and-mcp",
     title: "AI agents and MCP",
     description:
@@ -491,6 +491,18 @@ The content layer exports things that must not be edited as if they were one:
   },
 ];
 
+// Slugs that were merged or renamed, mapped to the document that answers them now. Two consumers
+// read this map: `getDoc` below, so the document API keeps answering old clients, and — by hand —
+// `next.config.ts`, which cannot import it because Next needs its redirects statically built. A
+// new entry therefore means editing both. The llms files need no entry: they enumerate `docs`, and
+// a retired slug is not in it.
+export const retiredDocSlugs: Record<string, string> = {
+  // Merged 2026-10-30: "MCP and AI policy" and "AI agents and MCP" answered one question.
+  "mcp-and-ai": "ai-and-mcp",
+};
+
+/** The document, following one retired-slug hop. Used by the API so old clients keep working. */
 export function getDoc(slug: string) {
-  return docs.find((doc) => doc.slug === slug);
+  const target = retiredDocSlugs[slug] ?? slug;
+  return docs.find((doc) => doc.slug === target);
 }
