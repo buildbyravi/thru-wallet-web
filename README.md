@@ -184,6 +184,40 @@ ancestors), `Referrer-Policy`, `X-Content-Type-Options`, `X-Frame-Options` and `
 on every route. Set `DATABASE_URL` and `DESK_PASSWORD` in the project environment to enable the desk;
 the public pages work without either.
 
+There is no Cloudflare configuration in this repository — no `wrangler.toml`/`wrangler.jsonc`, no
+`_headers`, no `_redirects`, no `functions/`, no adapter dependency. **Vercel is the only
+deployment.** Nothing here is built or served by Cloudflare.
+
+### The red `Cloudflare Pages` check
+
+Pull requests show a failing **`Cloudflare Pages`** check. It is not this project's build, and a
+code change cannot make it pass. Evidence, so nobody has to re-derive it:
+
+- It fails on `main` at `3d44427` — a commit that is merged, deployed and healthy on Vercel.
+- It failed on every commit of PR #6, and was **absent** on every commit of PR #5.
+- It appears as a *check run* attributed to a Cloudflare GitHub App, not as a GitHub Deployment:
+  the repository's deployments are all created by `vercel[bot]`, in `Preview` and `Production`.
+- `gh run list` finds nothing for it; its only detail is a build log behind a Cloudflare dashboard
+  login at `dash.cloudflare.com/.../pages/view/thruwallet/...`.
+
+It cannot be fixed by configuration, for two independent reasons:
+
+1. **No adapter supports this Next version.** This repo is on Next `16.2.6`. The legacy adapter
+   `@cloudflare/next-on-pages` peer-caps Next at `>=14.3.0 && <=15.5.2` and is superseded. The
+   current adapter `@opennextjs/cloudflare` requires `next >=15.5.29 <16 || >=16.4.5` — and the
+   newest published Next is `16.5.1`, so a Cloudflare target would mean upgrading Next by two minor
+   versions to satisfy an optional second host.
+2. **A static-only Pages build cannot run this app.** Even ignoring the adapter, the site is not
+   static: `/api/*` routes, `/desk`, and the Postgres-backed desk need a request-time runtime, and
+   dynamic route params plus `revalidate = 300` assume Next's server. Exporting `out/` would turn
+   several routes into 404s while silently dropping the desk.
+
+`main` is mergeable with the check red — GitHub reports `mergeStateStatus: UNSTABLE`, not
+`BLOCKED`, so the check is not a required status. Treat green Vercel as the gate. If the noise is
+unwanted, the fix is account-level, not repository-level: disconnect the `thruwallet` Pages project
+from this repository in the Cloudflare dashboard. Do not add an adapter to a repository that does
+not deploy there.
+
 ## Links
 
 - Extension source: <https://github.com/buildbyravi/thru-wallet-ext>
